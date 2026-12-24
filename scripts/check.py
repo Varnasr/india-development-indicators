@@ -139,13 +139,13 @@ check("runtime fetch targets are allowed", _fetch_targets_allowed)
 
 def _no_hardcoded_latest_year():
     """A pinned year makes the page quietly stale a year after it is written."""
-    if "new Date().getFullYear()" in HTML:
-        return "the latest year is derived from the clock, not pinned"
     pinned = re.findall(r"(?:LATEST|YEAR_MAX|CURRENT_YEAR)\s*=\s*(20\d\d)", HTML)
     assert not pinned, (
         f"a year is hardcoded ({', '.join(pinned)}). The page will show stale data "
         f"from the next release onwards without anything failing."
     )
+    if "new Date().getFullYear()" in HTML:
+        return "the latest year is derived from the clock, not pinned"
 check("no hardcoded 'latest year'", _no_hardcoded_latest_year)
 
 
@@ -172,6 +172,115 @@ def _inline_handlers_are_permitted():
         f"'unsafe-inline', so none of them fire. Move them to addEventListener.")
     return f"{len(found)} used, and script-src still allows 'unsafe-inline'"
 check("inline handlers match what the CSP permits", _inline_handlers_are_permitted)
+
+
+# Claims this page once made that no figure on it supports.
+BANNED = ["driven by", "drove last-mile", "Services dominate", "global leader", "fastest national", "approximate", "2024-25"]
+
+SCRIPT = re.findall(r"<script>(.*?)</script>", HTML, re.S)[-1]
+# What a reader can meet: the markup without styles and comments, and the script
+# without its comments.
+READER = re.sub(r"<!--.*?-->|<style>.*?</style>", " ", HTML, flags=re.S)
+READER = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)|(?<=[;,{ ]) // .*", " ", READER)
+
+
+def _pinned_libraries():
+    """An exact version and a hash, so a changed file on the CDN does not run."""
+    tags = re.findall(r'<script[^>]+src="https://cdn\.jsdelivr\.net/[^>]*>', HTML)
+    assert len(tags) == 2, f"expected the chart and icon libraries from jsDelivr, found {len(tags)}"
+    for t in tags:
+        assert re.search(r"@\d+\.\d+\.\d+/", t), f"no exact version: {t}"
+        assert re.search(r'integrity="sha384-[A-Za-z0-9+/]{64}"', t), f"no integrity hash: {t}"
+        assert 'crossorigin="anonymous"' in t, f"integrity needs crossorigin: {t}"
+    extra = [o for o in meta.get("script-src", set()) if o.startswith("https:")
+             and not re.search(r'<script[^>]+src="' + re.escape(o), HTML)]
+    assert not extra, f"script-src allows origins no script comes from: {extra}"
+    return "2 pinned with integrity"
+check("libraries are pinned and hashed", _pinned_libraries)
+
+
+def _sharing():
+    url = re.search(r'<link rel="canonical" href="(https://[^"]+/)"', HTML)
+    assert url, "no canonical address"
+    for p in ("og:url", "og:title", "og:description", "og:image:alt"):
+        assert re.search(rf'<meta property="{p}" content="[^"]+"', HTML), f"no {p}"
+    assert f'<meta property="og:url" content="{url.group(1)}">' in HTML, "og:url differs from the canonical address"
+    img = re.search(r'<meta property="og:image" content="' + re.escape(url.group(1)) + r'([^"]+)"', HTML)
+    assert img, "og:image is missing or on another address"
+    data = (ROOT / img.group(1)).read_bytes() if (ROOT / img.group(1)).exists() else b""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"{img.group(1)} is not a PNG in this repository"
+    size = tuple(int.from_bytes(data[i:i + 4], "big") for i in (16, 20))
+    assert size == (1200, 630), f"share image is {size}, and the tags say 1200x630"
+    assert len(data) < 300_000, "share image is over 300 KB, which WhatsApp drops"
+    return f"{img.group(1)} {size[0]}x{size[1]}, {len(data) // 1024} KB"
+check("canonical address and share image", _sharing)
+
+
+def _prose():
+    bad = [c for c in "\u2014\u2013" if c in READER]
+    assert not bad, "a dash in text a reader sees; write the sentence without it"
+    for phrase in BANNED:
+        assert phrase.lower() not in READER.lower(), f"wording the figures do not support: {phrase!r}"
+    return f"{len(BANNED)} phrases"
+check("no dashes and no unsupported wording", _prose)
+
+
+def _charts():
+    """Every card has a drawing call, a text alternative and both buttons."""
+    ids = re.findall(r'data-chart="(\w+)"', HTML)
+    wraps = re.findall(r'<div class="chart-wrap[^"]*" data-alt="[^"]{20,}"></div>', HTML)
+    assert ids and len(ids) == len(set(ids)) == len(wraps), f"{len(ids)} charts, {len(wraps)} text alternatives"
+    undrawn = [i for i in ids if f"'{i}'" not in SCRIPT]
+    assert not undrawn, f"nothing draws {undrawn}"
+    assert HTML.count('class="dl-csv" type="button"') == HTML.count('class="dl-png" type="button"') == len(ids), "a download button is missing"
+    for part in ("renderTable(id, d)", "id=\"dataLine\"", "retrieved on"):
+        assert part in HTML, f"missing: {part}"
+    # An undefined tick callback makes a category axis print 0, 1, 2.
+    assert not re.search(r"ticks:\s*\{[^}]*callback:\s*opts", SCRIPT), "set a tick callback only when there is one"
+    return f"{len(ids)} charts"
+check("every chart has a drawing, a table and a text alternative", _charts)
+
+
+def _private_notes_closed():
+    for path in ("/CLAUDE.md", "/claude.md"):
+        rule = re.search(r'\[\[redirects\]\]\s+from = "' + re.escape(path) + r'"\s+to = "[^"]+"\s+status = 404\s+force = true', TOML)
+        assert rule, f"netlify.toml does not answer 404 on {path}, so the maintainer notes are public"
+check("maintainer notes are not served", _private_notes_closed)
+
+HDI_SUM = 25.751  # of the 36 values, as published
+
+
+def _world_bank():
+    codes = re.findall(r"code: '([A-Z0-9.]+)'", SCRIPT)
+    assert len(codes) == len(set(codes)) == 13, f"{len(codes)} indicators, expected 13 different ones"
+    # Retired by the World Bank. It answers 200 with a message and no data.
+    assert "EN.ATM.CO2E.PC" not in codes, "EN.ATM.CO2E.PC was retired; use EN.GHG.CO2.PC.CE.AR5"
+    assert "json[0].message" in SCRIPT, "an error message from the API must not be read as an empty series"
+    assert "data.failed.add(k)" in SCRIPT, "a series that did not arrive must be named on the page"
+    return f"{len(codes)} indicators"
+check("World Bank indicators", _world_bank)
+
+
+def _static_figures():
+    """Figures typed by hand, held to the documents they were read from."""
+    crore = [float(v) for v in re.findall(r"\['[^']+', (\d+\.\d\d)\]", SCRIPT)]
+    # Expenditure Profile 2026-27, Statement 3 (stat3a.pdf), read 24 December 2026.
+    assert crore == [294167.45, 277830.00, 226381.91, 219306.47, 47274.92, 34808.07, 21272.47, 20085.38, 16309.46], (
+        f"budget entries differ from Statement 3: {crore}")
+    assert "totalCrore: 1221821.29" in SCRIPT and "year: '2026-27'" in SCRIPT, "budget total or year differs from Statement 3"
+    block = re.search(r"const STATE_HDI = \{(.*?)\n\};", SCRIPT, re.S).group(1)
+    hdi = {k: float(v) for k, v in re.findall(r"'([^']+)': (0\.\d{3})", block)}
+    # Global Data Lab, SHDI version 10.2, 2023: 36 entries.
+    assert len(hdi) == 36, f"{len(hdi)} states and union territories, Global Data Lab has 36"
+    assert abs(sum(hdi.values()) - HDI_SUM) < 0.0005, f"state HDI values add to {sum(hdi.values()):.3f}, not {HDI_SUM}"
+    assert max(hdi, key=hdi.get) == "Goa" and min(hdi, key=hdi.get) == "Bihar", "highest or lowest state changed"
+    # UNDP, Human Development Report 2026, Table 1.
+    assert "{ value: 0.700, year: 2025, rank: 127, of: 193" in SCRIPT, "national HDI differs from the 2026 report"
+    items = re.findall(r"\{ year: '(20\d\d)', title: '[^']+',\s+desc: '[^']+'(, src: )?", SCRIPT)
+    assert len(items) == 16 and all(s for _, s in items), "every timeline entry needs a source link"
+    assert [y for y, _ in items] == sorted(y for y, _ in items), "the timeline is out of order"
+    return "budget, 36 state HDI values, national HDI, 16 timeline sources"
+check("hand-typed figures match their sources", _static_figures)
 
 
 print()
