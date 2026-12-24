@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Content Security Policy -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.iconify.design https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.worldbank.org https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.worldbank.org https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
 
 <!-- Google Analytics (anonymised) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRCMEB9TBW"></script>
@@ -17,11 +17,23 @@
 </script>
 
 <!-- SEO -->
-<meta name="description" content="India Development Indicators: interactive dashboard tracking GDP, health, education, infrastructure and digital access using live World Bank Open Data. An ImpactMojo project.">
+<meta name="description" content="Charts of India&#39;s GDP, health, education, jobs, emissions and digital access from the World Bank, with state HDI and Union Budget capital spending.">
+<link rel="canonical" href="https://devindicators.impactmojo.in/">
 <meta property="og:title" content="India Development Indicators | ImpactMojo">
-<meta property="og:description" content="Interactive dashboard tracking India's progress across economic, health, education and digital indicators, powered by the World Bank API.">
+<meta property="og:description" content="Charts of India&#39;s GDP, health, education, jobs, emissions and digital access from the World Bank, with state HDI and Union Budget capital spending.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://devindicators.impactmojo.in/">
+<meta property="og:image" content="https://devindicators.impactmojo.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="India Development Indicators, an ImpactMojo project, with a drawing of a line chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="India Development Indicators | ImpactMojo">
+<meta name="twitter:description" content="Charts of India&#39;s GDP, health, education, jobs, emissions and digital access from the World Bank, with state HDI and Union Budget capital spending.">
+<meta name="twitter:image" content="https://devindicators.impactmojo.in/og.png">
+<meta name="twitter:image:alt" content="India Development Indicators, an ImpactMojo project, with a drawing of a line chart">
 
 <title>India Development Indicators | ImpactMojo</title>
 
@@ -34,8 +46,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js" integrity="sha384-AHF+HMl7n6rnxpGtc0m1GC4gbze5HBukSLiGcfXpNnyu/iwLzDYpWj03Gv0z6WgU" crossorigin="anonymous"></script>
 
 <style>
 :root, [data-theme="dark"] {
@@ -256,7 +268,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
 /* ── Charts ───────────────────────────────────────────────── */
 .charts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
     gap: 1.25rem;
 }
 .charts-grid.two-col { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
@@ -281,6 +293,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
 .chart-actions button:disabled { opacity: 0.4; cursor: not-allowed; }
 .chart-wrap { position: relative; width: 100%; height: 280px; }
 .chart-wrap.tall { height: 360px; }
+.chart-wrap.states { height: 860px; }
 .chart-empty { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem; }
 
 /* ── Timeline ─────────────────────────────────────────────── */
@@ -302,7 +315,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     border-radius: 4px; margin-bottom: 0.3rem;
 }
-.timeline-item h4 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--text); }
+.timeline-item h3 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--text); }
 .timeline-item p { font-size: 0.85rem; color: var(--text-dim); }
 
 /* ── Insights ─────────────────────────────────────────────── */
@@ -414,13 +427,40 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+/* ── Tables, notes and focus ──────────────────────────────── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 200; background: var(--surface); color: var(--text); padding: 0.6rem 1rem; border: 2px solid var(--accent); border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chart-card { min-width: 0; }
+.chart-note { margin-top: 0.75rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-dim); font-family: var(--font-heading); }
+.data-line { margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-heading); }
+.data-line strong { color: var(--text); }
+.data-line a, .chart-source a, .error-msg a, .hero p a, .timeline-item a { text-decoration: underline; text-underline-offset: 0.18em; }
+details.data-table { margin-top: 0.75rem; font-family: var(--font-heading); font-size: 0.82rem; }
+details.data-table summary { cursor: pointer; color: var(--accent); padding: 0.35rem 0; width: fit-content; }
+.table-scroll { overflow: auto; max-height: 320px; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.35rem; }
+.data-table table { border-collapse: collapse; width: 100%; }
+.data-table th, .data-table td { padding: 0.35rem 0.65rem; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; }
+.data-table th:first-child { text-align: left; }
+.data-table thead th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; }
+.chart-card-head { align-items: flex-start; }
+.chart-actions button { min-height: 28px; min-width: 40px; }
+@media (min-width: 881px) { .has-dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); } }
+@media (max-width: 600px) { .chart-actions button { min-height: 36px; min-width: 44px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .loading-spinner { animation-duration: 3s; } }
+
+.toast:not(.show) { visibility: hidden; }
+.charts-grid.follow { margin-top: 1.25rem; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the content</a>
 
 <noscript>
 <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:1rem;text-align:center;font-family:system-ui,sans-serif;">
-This dashboard renders interactive charts with JavaScript. Please enable JavaScript or visit
+The charts on this page need JavaScript. You can turn it on, or go to
 <a href="https://data.worldbank.org/country/india">data.worldbank.org/country/india</a> for the underlying data.
 </div>
 </noscript>
@@ -495,19 +535,22 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
 </header>
 
 <!-- ── Hero ─────────────────────────────────────────────────── -->
-<section class="hero">
-    <h1>India <span>Development Indicators</span></h1>
-    <p>Tracking India's progress across economic growth, health, education, infrastructure and digital access, with live data from the World Bank Open Data API.</p>
-    <div class="badge" id="rangeBadge"><iconify-icon icon="mdi:database-outline" aria-hidden="true"></iconify-icon> World Bank Open Data · 2000–present</div>
+<section class="hero" aria-labelledby="pageTitle">
+    <h1 id="pageTitle">India <span>Development Indicators</span></h1>
+    <p>India's economy, health, education, infrastructure and digital access in charts. The figures come from the World Bank, UNDP, Global Data Lab and the Union Budget.</p>
+    <div class="badge" id="rangeBadge"><iconify-icon icon="mdi:database-outline" aria-hidden="true"></iconify-icon> World Bank Open Data</div>
 </section>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- Controls -->
 <div class="controls" role="region" aria-label="Dashboard controls">
     <label><iconify-icon icon="mdi:calendar-range" aria-hidden="true"></iconify-icon> From <select id="startYear" aria-label="Start year"></select></label>
     <label>To <select id="endYear" aria-label="End year"></select></label>
     <div class="spacer"></div>
+    <button class="btn-ghost" id="downloadAll" type="button" disabled>
+        <iconify-icon icon="mdi:download-outline" aria-hidden="true"></iconify-icon><span>Download all figures (CSV)</span>
+    </button>
     <button class="btn-ghost" id="copyLink" type="button">
         <iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon><span>Copy link</span>
     </button>
@@ -518,121 +561,122 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
 
 <div class="loading" id="loadingState" role="status" aria-live="polite">
     <div class="loading-spinner" aria-hidden="true"></div>
-    <p style="margin-top:0.85rem">Loading World Bank data…</p>
+    <p style="margin-top:0.85rem">Loading World Bank data</p>
 </div>
 
 <div class="error-msg" id="errorMsg" role="alert">
-    <p>Failed to load data from the World Bank API.</p>
-    <button id="retryBtn" type="button">Retry</button>
+    <p>The World Bank figures could not be loaded. The service may be down, or your connection may be blocking it. You can read the same series at <a href="https://data.worldbank.org/country/india" target="_blank" rel="noopener">data.worldbank.org</a>.</p>
+    <button id="retryBtn" type="button">Try again</button>
 </div>
 
 <div id="dashboardContent" style="display:none">
+<p class="data-line" id="dataLine"></p>
 
 <!-- ── KPIs ─────────────────────────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:view-dashboard-outline"></iconify-icon>Key Performance Indicators</div>
+<h2 class="section-title"><iconify-icon icon="mdi:view-dashboard-outline" aria-hidden="true"></iconify-icon>Main figures</h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
 <!-- ── Economic Growth ──────────────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:chart-line"></iconify-icon>Economic Growth</div>
+<h2 class="section-title"><iconify-icon icon="mdi:chart-line" aria-hidden="true"></iconify-icon>Economic growth</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:trending-up"></iconify-icon> GDP Growth Rate (annual %)</h3>
+            <h3><iconify-icon icon="mdi:trending-up" aria-hidden="true"></iconify-icon> GDP growth rate (annual %)</h3>
             <div class="chart-actions" data-chart="chartGdpGrowth" data-name="gdp-growth"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Line chart of India's annual GDP growth rate, in percent, over the selected years, from live World Bank data."><canvas id="chartGdpGrowth" role="img" aria-label="Line chart of India's annual GDP growth rate, in percent, over the selected years, from live World Bank data."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's annual GDP growth rate, in percent, over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:cash-multiple"></iconify-icon> GDP per Capita (current USD)</h3>
+            <h3><iconify-icon icon="mdi:cash-multiple" aria-hidden="true"></iconify-icon> GDP per person (current US$)</h3>
             <div class="chart-actions" data-chart="chartGdpPc" data-name="gdp-per-capita"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Line chart of India's GDP per capita in current US dollars over the selected years, from live World Bank data."><canvas id="chartGdpPc" role="img" aria-label="Line chart of India's GDP per capita in current US dollars over the selected years, from live World Bank data."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's GDP per capita in current US dollars over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:chart-donut"></iconify-icon> Sector Contribution to GDP</h3>
+            <h3><iconify-icon icon="mdi:chart-donut" aria-hidden="true"></iconify-icon> GDP by sector</h3>
             <div class="chart-actions" data-chart="chartSector" data-name="sector-share"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Doughnut chart showing agriculture, industry and services shares of India's GDP for the latest available year."><canvas id="chartSector" role="img" aria-label="Doughnut chart showing agriculture, industry and services shares of India's GDP for the latest available year."></canvas></div>
+        <div class="chart-wrap" data-alt="Doughnut chart of the shares of agriculture, industry, services and other items in India's GDP."></div>
     </div>
 </div>
 
 <!-- ── Health & Education ─────────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:heart-pulse"></iconify-icon>Health &amp; Education</div>
+<h2 class="section-title"><iconify-icon icon="mdi:heart-pulse" aria-hidden="true"></iconify-icon>Health and education</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:human-male-female-child"></iconify-icon> Life Expectancy &amp; Infant Mortality</h3>
+            <h3><iconify-icon icon="mdi:human-male-female-child" aria-hidden="true"></iconify-icon> Life expectancy and infant mortality</h3>
             <div class="chart-actions" data-chart="chartHealth" data-name="health"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Multi-line chart of India's life expectancy and infant mortality rate over the selected years."><canvas id="chartHealth" role="img" aria-label="Multi-line chart of India's life expectancy and infant mortality rate over the selected years."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's life expectancy and infant mortality rate over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:book-open-variant"></iconify-icon> Adult Literacy Rate (%)</h3>
+            <h3><iconify-icon icon="mdi:book-open-variant" aria-hidden="true"></iconify-icon> Adult literacy rate (%)</h3>
             <div class="chart-actions" data-chart="chartLiteracy" data-name="literacy"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Line chart of India's adult literacy rate, in percent, over the selected years."><canvas id="chartLiteracy" role="img" aria-label="Line chart of India's adult literacy rate, in percent, over the selected years."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's adult literacy rate, in percent, over the selected years."></div>
     </div>
 </div>
 
 <!-- ── Infrastructure & Digital ─────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:wifi"></iconify-icon>Infrastructure &amp; Digital Access</div>
+<h2 class="section-title"><iconify-icon icon="mdi:wifi" aria-hidden="true"></iconify-icon>Infrastructure and digital access</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:lightning-bolt"></iconify-icon> Electricity &amp; Internet Access</h3>
+            <h3><iconify-icon icon="mdi:lightning-bolt" aria-hidden="true"></iconify-icon> Electricity and internet (% of people)</h3>
             <div class="chart-actions" data-chart="chartAccess" data-name="access"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Multi-line chart of the share of India's population with electricity access and with internet access over the selected years."><canvas id="chartAccess" role="img" aria-label="Multi-line chart of the share of India's population with electricity access and with internet access over the selected years."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of the share of India's population with electricity access and with internet access over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:office-building-outline"></iconify-icon> Capital Infrastructure Spending (Union Budget 2024-25, ₹ trillion)</h3>
+            <h3><iconify-icon icon="mdi:office-building-outline" aria-hidden="true"></iconify-icon> Largest capital spending, Union Budget 2026-27 (₹ lakh crore)</h3>
             <div class="chart-actions" data-chart="chartInfra" data-name="infra-spending"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Bar chart of India's capital infrastructure spending by sector from the Union Budget 2024-25, in rupees trillion."><canvas id="chartInfra" role="img" aria-label="Bar chart of India's capital infrastructure spending by sector from the Union Budget 2024-25, in rupees trillion."></canvas></div>
+        <div class="chart-wrap" data-alt="Bar chart of the nine largest capital expenditure entries in the Union Budget 2026-27, in lakh crore rupees."></div>
     </div>
 </div>
 
 <!-- ── State HDI ────────────────────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:map-marker-outline"></iconify-icon>State-wise HDI<small>UNDP Sub-national Human Development Index (latest)</small></div>
+<h2 class="section-title"><iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"></iconify-icon>Human development by state<small>Global Data Lab, 2023</small></h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:medal-outline"></iconify-icon> Top 10 Indian States &amp; UTs by HDI</h3>
+            <h3><iconify-icon icon="mdi:medal-outline" aria-hidden="true"></iconify-icon> Subnational Human Development Index, states and union territories, 2023</h3>
             <div class="chart-actions" data-chart="chartHdi" data-name="state-hdi"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap tall" data-alt="Horizontal bar chart ranking the top 10 Indian states and union territories by Human Development Index."><canvas id="chartHdi" role="img" aria-label="Horizontal bar chart ranking the top 10 Indian states and union territories by Human Development Index."></canvas></div>
+        <div class="chart-wrap states" data-alt="Bar chart of the 2023 Human Development Index for Indian states and union territories, highest first."></div>
     </div>
 </div>
 
 <!-- ── Environment & Employment ────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:leaf"></iconify-icon>Environment &amp; Employment</div>
+<h2 class="section-title"><iconify-icon icon="mdi:leaf" aria-hidden="true"></iconify-icon>Environment and employment</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:molecule-co2"></iconify-icon> CO₂ Emissions per Capita (metric tons)</h3>
+            <h3><iconify-icon icon="mdi:molecule-co2" aria-hidden="true"></iconify-icon> CO₂ emissions per person (tonnes)</h3>
             <div class="chart-actions" data-chart="chartCo2" data-name="co2"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Line chart of India's carbon-dioxide emissions per capita, in metric tons, over the selected years."><canvas id="chartCo2" role="img" aria-label="Line chart of India's carbon-dioxide emissions per capita, in metric tons, over the selected years."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's carbon dioxide emissions per person, in tonnes, over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:account-multiple-outline"></iconify-icon> Unemployment Rate (%)</h3>
+            <h3><iconify-icon icon="mdi:account-multiple-outline" aria-hidden="true"></iconify-icon> Unemployment rate (%), modelled ILO estimate</h3>
             <div class="chart-actions" data-chart="chartUnemp" data-name="unemployment"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Line chart of India's unemployment rate, in percent, over the selected years."><canvas id="chartUnemp" role="img" aria-label="Line chart of India's unemployment rate, in percent, over the selected years."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's unemployment rate, in percent, over the selected years."></div>
     </div>
 </div>
 
 <!-- ── Insights ─────────────────────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:lightbulb-outline"></iconify-icon>Key Insights</div>
+<h2 class="section-title"><iconify-icon icon="mdi:lightbulb-outline" aria-hidden="true"></iconify-icon>What the figures show</h2>
 <div class="insights" id="insightsGrid"></div>
 
 <!-- ── Policy Timeline ──────────────────────────────────────── -->
-<div class="section-title"><iconify-icon icon="mdi:timeline-outline"></iconify-icon>Development Policy Timeline<small>Major initiatives, 2014–2025</small></div>
+<h2 class="section-title"><iconify-icon icon="mdi:timeline-outline" aria-hidden="true"></iconify-icon>Policy timeline<small id="timelineRange"></small></h2>
 <div class="timeline" id="timeline"></div>
 
 </div><!-- /dashboardContent -->
@@ -641,13 +685,13 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
 <!-- ── Footer ───────────────────────────────────────────────── -->
 <footer class="im-footer">
     <iconify-icon icon="mdi:airplane" aria-hidden="true"></iconify-icon>
-    <span>An ImpactMojo Project</span>
+    <span>An ImpactMojo project</span>
     <span class="sep">|</span>
     <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
     <span class="sep">|</span>
-    <span>Live data: <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank</a>, <a href="https://hdr.undp.org" target="_blank" rel="noopener">UNDP</a>, <a href="https://www.indiabudget.gov.in" target="_blank" rel="noopener">Union Budget</a></span>
+    <span>Sources: <a href="https://data.worldbank.org/country/india" target="_blank" rel="noopener">World Bank Open Data</a> (CC BY 4.0), <a href="https://hdr.undp.org/data-center/specific-country-data" target="_blank" rel="noopener">UNDP</a>, <a href="https://globaldatalab.org/shdi/table/shdi/IND/" target="_blank" rel="noopener">Global Data Lab</a>, <a href="https://www.indiabudget.gov.in/doc/eb/stat3a.pdf" target="_blank" rel="noopener">Union Budget 2026-27, Statement 3</a></span>
     <span class="sep">|</span>
-    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More Live Projects</a>
+    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More live projects</a>
     <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20devindicators.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20devindicators.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
 </footer>
 
@@ -658,148 +702,158 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
 const BASE = 'https://api.worldbank.org/v2/country/IND/indicator/';
 const FETCH_TIMEOUT_MS = 15000;
 const CACHE_TTL_MS = 60 * 60 * 1000;
-const CACHE_PREFIX = 'idi:v2:';
+const CACHE_PREFIX = 'idi:v3:';
 const MIN_YEAR = 1990;
 const MAX_YEAR = new Date().getFullYear();
 const DEFAULT_START = 2000;
 // Rolling default so the dashboard never freezes on a hardcoded year. World Bank
-// data lags ~1 year, so default to the previous calendar year; null trailing
-// years are dropped gracefully by the fetch layer.
+// data lags by about a year, so default to the previous calendar year; years
+// without a figure are left out of the charts.
 const DEFAULT_END = MAX_YEAR - 1;
 
 const INDICATORS = {
-    gdpPc:        { code: 'NY.GDP.PCAP.CD',    label: 'GDP per Capita',         unit: '$' },
-    gdpGrowth:    { code: 'NY.GDP.MKTP.KD.ZG', label: 'GDP Growth',             unit: '%' },
-    population:   { code: 'SP.POP.TOTL',       label: 'Population',             unit: '' },
-    life:         { code: 'SP.DYN.LE00.IN',    label: 'Life Expectancy',        unit: 'yr' },
-    infant:       { code: 'SP.DYN.IMRT.IN',    label: 'Infant Mortality',       unit: '/1k' },
-    literacy:     { code: 'SE.ADT.LITR.ZS',    label: 'Adult Literacy',         unit: '%' },
-    electricity:  { code: 'EG.ELC.ACCS.ZS',    label: 'Electricity Access',     unit: '%' },
-    internet:     { code: 'IT.NET.USER.ZS',    label: 'Internet Users',         unit: '%' },
-    co2:          { code: 'EN.ATM.CO2E.PC',    label: 'CO₂ per Capita',     unit: 't' },
-    unemployment: { code: 'SL.UEM.TOTL.ZS',    label: 'Unemployment',           unit: '%' },
-    sectorAgri:   { code: 'NV.AGR.TOTL.ZS',    label: 'Agriculture % GDP',     unit: '%' },
-    sectorInd:    { code: 'NV.IND.TOTL.ZS',    label: 'Industry % GDP',         unit: '%' },
-    sectorSrv:    { code: 'NV.SRV.TOTL.ZS',    label: 'Services % GDP',         unit: '%' }
+    gdpPc:        { code: 'NY.GDP.PCAP.CD',         label: 'GDP per person',                  unit: 'current US$' },
+    gdpGrowth:    { code: 'NY.GDP.MKTP.KD.ZG',      label: 'GDP growth',                      unit: 'annual %, constant prices' },
+    population:   { code: 'SP.POP.TOTL',            label: 'Population',                      unit: 'people' },
+    life:         { code: 'SP.DYN.LE00.IN',         label: 'Life expectancy at birth',        unit: 'years' },
+    infant:       { code: 'SP.DYN.IMRT.IN',         label: 'Infant mortality rate',           unit: 'deaths per 1,000 live births' },
+    literacy:     { code: 'SE.ADT.LITR.ZS',         label: 'Adult literacy rate',             unit: '% of people aged 15 and above' },
+    electricity:  { code: 'EG.ELC.ACCS.ZS',         label: 'Access to electricity',           unit: '% of population' },
+    internet:     { code: 'IT.NET.USER.ZS',         label: 'People using the internet',       unit: '% of population' },
+    // EN.ATM.CO2E.PC was retired by the World Bank and answers 200 with an error message.
+    co2:          { code: 'EN.GHG.CO2.PC.CE.AR5',   label: 'CO₂ emissions per person, excluding land use and forestry', unit: 'tonnes' },
+    unemployment: { code: 'SL.UEM.TOTL.ZS',         label: 'Unemployment, modelled ILO estimate', unit: '% of labour force' },
+    sectorAgri:   { code: 'NV.AGR.TOTL.ZS',         label: 'Agriculture, forestry and fishing, value added', unit: '% of GDP' },
+    sectorInd:    { code: 'NV.IND.TOTL.ZS',         label: 'Industry, including construction, value added',  unit: '% of GDP' },
+    sectorSrv:    { code: 'NV.SRV.TOTL.ZS',         label: 'Services, value added',           unit: '% of GDP' }
 };
 
-// Hardcoded data: these don't have free public APIs
-// Source: India Union Budget 2024-25 (Capital Outlay, ₹ trillion). Approximate.
-const INFRA_SPENDING = {
-    labels: ['Roads', 'Railways', 'Defence Capex', 'Renewable Energy', 'Urban (PMAY)', 'Telecom', 'Ports & Shipping'],
-    values: [2.78, 2.65, 1.72, 0.92, 0.84, 0.75, 0.34]
+// Union Budget 2026-27, Expenditure Profile, Statement 3 (Budget Estimates):
+// capital expenditure by demand for grants, ₹ crore. The nine largest entries.
+// https://www.indiabudget.gov.in/doc/eb/stat3a.pdf
+const BUDGET = {
+    year: '2026-27',
+    totalCrore: 1221821.29,
+    heads: [
+        ['Road transport and highways', 294167.45],
+        ['Railways', 277830.00],
+        ['Transfers to states', 226381.91],
+        ['Defence services', 219306.47],
+        ['Telecommunications', 47274.92],
+        ['Housing and urban affairs', 34808.07],
+        ['Police', 21272.47],
+        ['Science and technology', 20085.38],
+        ['Economic affairs', 16309.46]
+    ]
 };
 
-// Source: UNDP Sub-national HDI (Global Data Lab), latest available (2022).
+// Global Data Lab (Radboud University), Subnational HDI version 10.2, values for 2023.
+// https://globaldatalab.org/shdi/table/shdi/IND
 const STATE_HDI = {
-    states: ['Kerala', 'Goa', 'Delhi', 'Mizoram', 'Punjab', 'Sikkim', 'Tamil Nadu', 'Himachal Pradesh', 'Maharashtra', 'Haryana'],
-    values: [0.782, 0.766, 0.760, 0.733, 0.725, 0.722, 0.720, 0.717, 0.711, 0.706]
-};
-
-// HDI for India (UNDP Human Development Report 2025, 2023 data), static KPI, no free API
-const NATIONAL_HDI = { value: 0.685, year: 2023, rank: '130/193' };
-
-const TIMELINE = [
-    { year: '2014', title: 'Make in India',                  desc: 'Flagship campaign to lift the manufacturing share of GDP and attract foreign investment across 25 priority sectors.' },
-    { year: '2015', title: 'Digital India',                  desc: 'Programme to expand broadband access, e-governance and digital literacy as foundations of a knowledge economy.' },
-    { year: '2015', title: 'Smart Cities Mission',           desc: 'Selection of 100 cities for urban-renewal investment in core infrastructure, mobility and citizen services.' },
-    { year: '2016', title: 'Demonetisation',                 desc: 'Withdrawal of ₹500 and ₹1,000 notes, declared aim was curbing illicit cash; downstream effect was a sharp push toward digital payments.' },
-    { year: '2017', title: 'Goods &amp; Services Tax',           desc: 'GST consolidated state and central indirect taxes into a single national market for goods and services.' },
-    { year: '2019', title: 'Jal Jeevan Mission',             desc: 'Drive to deliver tap-water connections to every rural household by 2024.' },
-    { year: '2020', title: 'National Education Policy',      desc: 'NEP 2020: first full overhaul of the education system in 34 years.' },
-    { year: '2020', title: 'Aatmanirbhar Bharat',            desc: 'Self-reliance package (₹20 lakh crore) launched during the COVID-19 shock, mixing relief, credit and structural reform.' },
-    { year: '2022', title: '5G Rollout',                     desc: 'India launched 5G services with one of the fastest national rollouts globally, targeting full geographic coverage.' },
-    { year: '2023', title: 'Chandrayaan-3',                  desc: 'India became the first country to land near the lunar south pole, a milestone for the civil space programme.' },
-    { year: '2023', title: 'UPI &gt; 10B txns/month',           desc: 'Unified Payments Interface cemented India as the global leader in real-time digital payments.' },
-    { year: '2024', title: 'Semiconductor Push',             desc: 'Approvals for multiple domestic chip-fabrication plants under the Semiconductor Mission.' },
-    { year: '2025', title: 'Union Budget 2025-26',           desc: 'Record capital-expenditure outlay of ₹11.21 lakh crore (~3.1% of GDP), alongside a new-regime income-tax overhaul that made annual income up to ₹12 lakh effectively tax-free.' }
-];
-
-const fmt = {
-    dollar: v => '$' + Math.round(v).toLocaleString(),
-    percent: v => v.toFixed(1) + '%',
-    decimal: v => v.toFixed(1),
-    decimal2: v => v.toFixed(2),
-    big: v => {
-        const abs = Math.abs(v);
-        if (abs >= 1e9) return (v/1e9).toFixed(2) + 'B';
-        if (abs >= 1e6) return (v/1e6).toFixed(1) + 'M';
-        if (abs >= 1e3) return (v/1e3).toFixed(1) + 'K';
-        return v.toFixed(0);
+    year: 2023,
+    india: 0.685,
+    values: {
+        'Andaman and Nicobar Islands': 0.749, 'Andhra Pradesh': 0.681, 'Arunachal Pradesh': 0.724, 'Assam': 0.654,
+        'Bihar': 0.614, 'Chandigarh': 0.796, 'Chhattisgarh': 0.664, 'Dadra and Nagar Haveli': 0.663,
+        'Daman and Diu': 0.715, 'Goa': 0.806, 'Gujarat': 0.686, 'Haryana': 0.738, 'Himachal Pradesh': 0.759,
+        'Jammu and Kashmir': 0.763, 'Jharkhand': 0.638, 'Karnataka': 0.715, 'Kerala': 0.804, 'Lakshadweep': 0.763,
+        'Madhya Pradesh': 0.649, 'Maharashtra': 0.738, 'Manipur': 0.726, 'Meghalaya': 0.690, 'Mizoram': 0.753,
+        'Nagaland': 0.721, 'Delhi': 0.779, 'Odisha': 0.648, 'Puducherry': 0.786, 'Punjab': 0.740,
+        'Rajasthan': 0.692, 'Sikkim': 0.755, 'Tamil Nadu': 0.734, 'Telangana': 0.700, 'Tripura': 0.663,
+        'Uttar Pradesh': 0.648, 'Uttarakhand': 0.723, 'West Bengal': 0.674
     }
 };
 
-// ─── STATE ──────────────────────────────────────────────────────────────
-const state = {
-    startYear: DEFAULT_START,
-    endYear: DEFAULT_END,
-    theme: null, // resolved during init
-    data: null
+// UNDP, Human Development Report 2026, Table 1. Released 1 December 2026.
+const NATIONAL_HDI = { value: 0.700, year: 2025, rank: 127, of: 193, report: 'Human Development Report 2026' };
+
+const PIB = 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=';
+const TIMELINE = [
+    { year: '2014', title: 'Make in India',               desc: 'The Prime Minister launched the campaign on 25 September 2014 to raise manufacturing and attract investment.', src: 'https://pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=153203' },
+    { year: '2015', title: 'Smart Cities Mission',        desc: 'The mission was launched on 25 June 2015 and covered 100 cities. Its period was extended to 31 March 2025.', src: 'https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=151908' },
+    { year: '2015', title: 'Digital India',               desc: 'The programme was launched on 1 July 2015 to deliver public services digitally and widen access to the internet.', src: PIB + '1949426' },
+    { year: '2016', title: 'Demonetisation',              desc: '₹500 and ₹1,000 notes stopped being legal tender from midnight on 8 November 2016. The government said the aim was to act against black money and counterfeit notes.', src: 'https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=153406&reg=48&lang=2' },
+    { year: '2017', title: 'Goods and Services Tax',      desc: 'GST replaced a set of central and state indirect taxes from 1 July 2017.', src: 'https://www.pib.gov.in/FactsheetDetails.aspx?Id=148644&lang=1&reg=3' },
+    { year: '2019', title: 'Jal Jeevan Mission',          desc: 'The mission set out to give every rural household a tap connection by 2024. In March 2026 the Cabinet extended it to December 2028.', src: PIB + '2237548' },
+    { year: '2020', title: 'Atmanirbhar Bharat package',  desc: 'The Prime Minister announced a package put at ₹20 lakh crore on 12 May 2020, during the COVID-19 pandemic. The figure included earlier government and Reserve Bank measures.', src: PIB + '1623391' },
+    { year: '2020', title: 'National Education Policy',   desc: 'The Cabinet approved the policy on 29 July 2020. It replaced the National Policy on Education of 1986.', src: PIB + '1642061' },
+    { year: '2022', title: '5G services',                 desc: '5G mobile services were launched on 1 October 2022.', src: PIB + '1864246' },
+    { year: '2023', title: 'UPI passes 10 billion payments a month', desc: 'The Unified Payments Interface handled more than 10 billion transactions in a month for the first time in August 2023.', src: PIB + '1954009' },
+    { year: '2023', title: 'Chandrayaan-3',               desc: 'The lander touched down on 23 August 2023. India became the fourth country to land on the Moon and the first to land near its south pole.', src: 'https://egazette.gov.in/WriteReadData/2023/249437.pdf' },
+    { year: '2024', title: 'Three semiconductor units',   desc: 'The Cabinet approved three semiconductor units on 29 February 2024.', src: PIB + '2010132' },
+    { year: '2025', title: 'Union Budget 2025-26',        desc: 'The Budget set capital expenditure at ₹11.21 lakh crore, or 3.1% of GDP.', src: 'https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2098353' },
+    { year: '2025', title: 'Four Labour Codes',           desc: 'The four codes on wages, industrial relations, social security and occupational safety came into force on 21 November 2025.', src: PIB + '2194018' },
+    { year: '2026', title: 'Union Budget 2026-27',        desc: 'The Budget set capital expenditure at ₹12.22 lakh crore.', src: 'https://www.indiabudget.gov.in/doc/eb/stat3a.pdf' },
+    { year: '2026', title: 'High human development',      desc: 'UNDP placed India in its high human development category for the first time, at 127th of 193 countries, in the report released on 1 December 2026.', src: 'https://www.undp.org/india/news/india-enters-high-human-development-category-first-time-ranks-127-out-193-countries' }
+];
+
+const fmt = {
+    dollar: v => '$' + Math.round(v).toLocaleString('en-US'),
+    percent: v => v.toFixed(1) + '%',
+    decimal: v => v.toFixed(1),
+    tonnes: v => v.toFixed(2) + ' t',
+    hdi: v => v.toFixed(3),
+    lakhCrore: v => '₹' + v.toFixed(2) + ' lakh crore',
+    people: v => (v / 1e9).toFixed(2) + ' billion'
 };
-const chartRegistry = {};
+
+// ─── STATE ──────────────────────────────────────────────────────────────
+const state = { startYear: DEFAULT_START, endYear: DEFAULT_END, theme: null, themeChosen: false, data: null };
 
 // ─── URL state ──────────────────────────────────────────────────────────
 function readStateFromURL() {
     const p = new URLSearchParams(window.location.search);
-    const s = parseInt(p.get('start'), 10);
-    const e = parseInt(p.get('end'), 10);
-    const t = p.get('theme');
+    const s = parseInt(p.get('start'), 10), e = parseInt(p.get('end'), 10), t = p.get('theme');
     if (Number.isFinite(s) && s >= MIN_YEAR && s <= MAX_YEAR) state.startYear = s;
     if (Number.isFinite(e) && e >= MIN_YEAR && e <= MAX_YEAR) state.endYear = e;
     if (state.endYear < state.startYear) state.endYear = state.startYear;
-    if (t === 'dark' || t === 'light') {
-        state.theme = t;
-    } else {
-        let stored = null;
-        try { stored = localStorage.getItem('idi.theme'); } catch (_) {}
-        if (stored === 'dark' || stored === 'light') {
-            state.theme = stored;
-        } else {
-            state.theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
-    }
+    let stored = null;
+    try { stored = localStorage.getItem('idi.theme'); } catch (_) {}
+    const chosen = [t, stored].find(v => v === 'dark' || v === 'light');
+    state.themeChosen = !!chosen;
+    state.theme = chosen || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 }
 
 function writeStateToURL() {
     const p = new URLSearchParams();
     p.set('start', state.startYear);
     p.set('end', state.endYear);
-    p.set('theme', state.theme);
-    window.history.replaceState(null, '', window.location.pathname + '?' + p.toString());
+    if (state.themeChosen) p.set('theme', state.theme);
+    window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash);
 }
 
 // ─── Cache ──────────────────────────────────────────────────────────────
 function cacheGet(code, s, e) {
     try {
-        const raw = sessionStorage.getItem(CACHE_PREFIX + code + ':' + s + ':' + e);
-        if (!raw) return null;
-        const o = JSON.parse(raw);
-        if (Date.now() - o.t > CACHE_TTL_MS) return null;
-        return o.d;
+        const o = JSON.parse(sessionStorage.getItem(CACHE_PREFIX + code + ':' + s + ':' + e));
+        return o && Date.now() - o.t <= CACHE_TTL_MS ? o : null;
     } catch (_) { return null; }
 }
-function cacheSet(code, s, e, data) {
-    try { sessionStorage.setItem(CACHE_PREFIX + code + ':' + s + ':' + e, JSON.stringify({ t: Date.now(), d: data })); } catch (_) {}
+function cacheSet(code, s, e, o) {
+    try { sessionStorage.setItem(CACHE_PREFIX + code + ':' + s + ':' + e, JSON.stringify(o)); } catch (_) {}
 }
 
 // ─── Fetch ──────────────────────────────────────────────────────────────
 async function fetchIndicator(code, s, e) {
     const cached = cacheGet(code, s, e);
     if (cached) return cached;
-    const url = BASE + code + '?format=json&per_page=200&date=' + s + ':' + e;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
     try {
-        const res = await fetch(url, { signal: ctrl.signal });
+        const res = await fetch(BASE + code + '?format=json&per_page=200&date=' + s + ':' + e, { signal: ctrl.signal });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        if (!Array.isArray(json) || !json[1]) return [];
-        const out = json[1]
-            .filter(d => d && d.value !== null && d.value !== undefined)
-            .map(d => ({ year: d.date, value: d.value }))
-            .sort((a, b) => Number(a.year) - Number(b.year));
-        cacheSet(code, s, e, out);
-        return out;
+        // A deleted or misspelt indicator answers 200 with [{ message: [...] }].
+        if (!Array.isArray(json) || !json[0] || json[0].message) {
+            throw new Error('World Bank API: ' + ((json && json[0] && json[0].message && json[0].message[0] && json[0].message[0].value) || 'unexpected answer'));
+        }
+        const o = {
+            t: Date.now(),
+            updated: json[0].lastupdated || null,
+            rows: (json[1] || []).filter(d => d && has(d.value)).map(d => ({ year: Number(d.date), value: d.value })).sort((a, b) => a.year - b.year)
+        };
+        cacheSet(code, s, e, o);
+        return o;
     } finally {
         clearTimeout(timer);
     }
@@ -808,28 +862,49 @@ async function fetchIndicator(code, s, e) {
 async function loadAll(s, e) {
     const keys = Object.keys(INDICATORS);
     const settled = await Promise.allSettled(keys.map(k => fetchIndicator(INDICATORS[k].code, s, e)));
-    const data = {};
-    let any = false;
+    const data = { failed: new Set(), updated: null, retrieved: null };
     settled.forEach((r, i) => {
-        const v = r.status === 'fulfilled' ? r.value : [];
-        data[keys[i]] = v;
-        if (v.length) any = true;
-        if (r.status === 'rejected') console.warn('Failed: ' + keys[i], r.reason);
+        const k = keys[i];
+        if (r.status === 'rejected') {
+            console.warn('Failed: ' + k, r.reason);
+            data[k] = [];
+            data.failed.add(k);
+            return;
+        }
+        data[k] = r.value.rows;
+        if (r.value.updated && (!data.updated || r.value.updated > data.updated)) data.updated = r.value.updated;
+        if (!data.retrieved || r.value.t < data.retrieved) data.retrieved = r.value.t;
     });
-    if (!any) throw new Error('All indicator requests failed');
+    if (data.failed.size === keys.length) throw new Error('All indicator requests failed');
     return data;
 }
 
 // ─── Chart helpers ──────────────────────────────────────────────────────
+// Everything a chart shows is kept in chartData, so the table, the CSV and the
+// text alternative still work when the chart library does not load.
+const chartRegistry = {};
+const chartData = {};
+const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
 function readVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function cardOf(id) { return document.querySelector('[data-chart="' + id + '"]')?.closest('.chart-card') || null; }
+function has(v) { return v !== null && v !== undefined && Number.isFinite(v); }
 
 function baseScales(opts) {
     opts = opts || {};
-    const axis = readVar('--text-dim');
-    const grid = readVar('--grid');
+    const axis = readVar('--text-dim'), grid = readVar('--grid');
+    const x = { color: axis, maxTicksLimit: opts.maxTicks || 10 };
+    const y = { color: axis, autoSkip: !opts.allRows };
+    // Leave the key out when there is no callback. An undefined one replaces
+    // the library's own, and a category axis then prints 0, 1, 2 for its labels.
+    if (opts.xCallback) x.callback = opts.xCallback;
+    if (opts.yCallback) y.callback = opts.yCallback;
     return {
-        x: { ticks: { color: axis, maxTicksLimit: opts.maxTicks || 10 }, grid: { color: grid }, beginAtZero: !!opts.xZero },
-        y: { ticks: { color: axis, callback: opts.yCallback }, grid: { color: grid }, beginAtZero: opts.yZero !== false }
+        x: { ticks: x, grid: { color: grid }, beginAtZero: !!opts.xZero },
+        y: { ticks: y, grid: { color: grid }, beginAtZero: !!opts.yZero }
     };
 }
 
@@ -837,287 +912,156 @@ function destroyChart(id) {
     if (chartRegistry[id]) { chartRegistry[id].destroy(); delete chartRegistry[id]; }
 }
 
-function ensureCanvas(id) {
-    const card = document.querySelector('[data-chart="' + id + '"]')?.closest('.chart-card');
-    const wrap = card ? card.querySelector('.chart-wrap') : null;
-    if (!wrap) return null;
-    if (!document.getElementById(id)) {
-        const alt = (wrap.getAttribute('data-alt') || '').replace(/"/g, '&quot;');
-        wrap.innerHTML = '<canvas id="' + id + '" role="img" aria-label="' + alt + '"></canvas>';
-    }
-    return document.getElementById(id);
-}
-
 function setActionsEnabled(id, on) {
     const grp = document.querySelector('[data-chart="' + id + '"]');
-    if (grp) grp.querySelectorAll('button').forEach(b => b.disabled = !on);
+    if (!grp) return;
+    const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
+    if (csv) csv.disabled = !on;
+    if (png) png.disabled = !on || !chartRegistry[id];
+}
+
+function setNote(id, text) {
+    const card = cardOf(id);
+    if (!card) return;
+    let p = card.querySelector('.chart-note');
+    if (!p) { p = document.createElement('p'); p.className = 'chart-note'; card.appendChild(p); }
+    p.textContent = text || '';
 }
 
 function showEmpty(id, msg) {
-    const card = document.querySelector('[data-chart="' + id + '"]')?.closest('.chart-card');
-    const wrap = card ? card.querySelector('.chart-wrap') : null;
-    if (wrap) wrap.innerHTML = '<div class="chart-empty">' + (msg || 'No data available for this range') + '</div>';
+    destroyChart(id);
+    delete chartData[id];
+    const card = cardOf(id);
+    if (!card) return;
+    card.querySelector('.chart-wrap').innerHTML = '<div class="chart-empty">' + esc(msg || 'No data available for this range') + '</div>';
+    card.querySelector('details.data-table')?.remove();
+    setNote(id, '');
     setActionsEnabled(id, false);
 }
 
-function makeLine(id, datasets, labels, fmtFn) {
-    const c = ensureCanvas(id);
-    if (!c) return;
-    if (!labels.length) return showEmpty(id);
+// One sentence for a screen reader: what the chart is, and where it starts and ends.
+function describe(alt, d) {
+    const parts = d.datasets.map(s => {
+        const pts = d.labels.map((l, i) => [l, s.data[i]]).filter(p => has(p[1]));
+        if (!pts.length) return '';
+        const a = pts[0], b = pts[pts.length - 1];
+        if (d.kind === 'bar') return s.label + ': ' + pts.length + ' bars, from ' + a[0] + ' at ' + d.fmt(a[1]) + ' to ' + b[0] + ' at ' + d.fmt(b[1]) + '.';
+        if (d.kind === 'doughnut') return pts.map(p => p[0] + ' ' + d.fmt(p[1])).join(', ') + '.';
+        return s.label + ': ' + d.fmt(a[1]) + ' in ' + a[0] + (pts.length > 1 ? ', ' + d.fmt(b[1]) + ' in ' + b[0] : '') + '.';
+    }).filter(Boolean);
+    return alt + ' ' + parts.join(' ') + ' The full figures are in the table below the chart.';
+}
+
+function renderTable(id, d) {
+    const card = cardOf(id);
+    let box = card.querySelector('details.data-table');
+    if (!box) {
+        box = document.createElement('details');
+        box.className = 'data-table';
+        card.appendChild(box);
+    }
+    const title = card.querySelector('h3').textContent.trim();
+    const rows = d.labels.map((lab, i) => {
+        if (d.kind === 'line' && !d.datasets.some(s => has(s.data[i]))) return '';
+        return '<tr><th scope="row">' + esc(lab) + '</th>' + d.datasets.map(s => '<td>' + (has(s.data[i]) ? esc(d.fmt(s.data[i])) : 'No figure') + '</td>').join('') + '</tr>';
+    }).join('');
+    box.innerHTML = '<summary>Show the figures as a table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="' + esc(title) + ', table"><table><caption class="sr-only">' + esc(title) + '</caption><thead><tr><th scope="col">' + esc(d.axis) + '</th>' +
+        d.datasets.map(s => '<th scope="col">' + esc(s.label) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function drawChart(id, d, config) {
+    const card = cardOf(id);
+    if (!card) return;
+    if (!d.labels.length || !d.datasets.some(s => s.data.some(has))) return showEmpty(id);
     destroyChart(id);
+    chartData[id] = d;
+    const wrap = card.querySelector('.chart-wrap');
+    if (typeof Chart === 'undefined') {
+        wrap.innerHTML = '<div class="chart-empty">The chart library did not load. The figures are in the table below.</div>';
+    } else {
+        wrap.innerHTML = '<canvas id="' + id + '" role="img"></canvas>';
+        const c = document.getElementById(id);
+        c.setAttribute('aria-label', describe(wrap.getAttribute('data-alt') || '', d));
+        config.options.animation = REDUCED_MOTION ? false : undefined;
+        chartRegistry[id] = new Chart(c.getContext('2d'), config);
+    }
+    renderTable(id, d);
+    setActionsEnabled(id, true);
+}
+
+function makeLine(id, series, labels, fmtFn, axisName) {
     const axis = readVar('--text-dim');
-    chartRegistry[id] = new Chart(c.getContext('2d'), {
-        type: 'line',
-        data: { labels: labels, datasets: datasets },
+    const datasets = series.map(s => ({
+        label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.color, fill: false,
+        tension: 0, pointRadius: 2, borderWidth: 2, spanGaps: true,
+        // A dashed stretch joins two years that have no published figure between them.
+        segment: { borderDash: c => (c.p1DataIndex - c.p0DataIndex > 1 ? [4, 4] : undefined) }
+    }));
+    drawChart(id, { kind: 'line', axis: axisName || 'Year', labels, datasets, fmt: fmtFn }, {
+        type: 'line', data: { labels, datasets },
         options: {
             responsive: true, maintainAspectRatio: false,
             interaction: { intersect: false, mode: 'index' },
             plugins: {
-                legend: { display: datasets.length > 1, labels: { color: axis, font: { family: readVar('--font-heading'), size: 11 } } },
-                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + (fmtFn ? fmtFn(c.parsed.y) : c.parsed.y.toFixed(2)) } }
+                legend: { display: datasets.length > 1, labels: { color: axis, font: { size: 11 } } },
+                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + (has(c.parsed.y) ? fmtFn(c.parsed.y) : 'no figure') } }
             },
-            scales: baseScales({ yZero: false })
+            scales: baseScales({ yCallback: v => fmtFn(v) })
         }
     });
-    setActionsEnabled(id, true);
 }
 
 function makeBar(id, labels, values, color, fmtFn, opts) {
     opts = opts || {};
-    const c = ensureCanvas(id);
-    if (!c) return;
-    if (!labels.length) return showEmpty(id);
-    destroyChart(id);
-    chartRegistry[id] = new Chart(c.getContext('2d'), {
+    const datasets = [{ label: opts.label || 'Value', data: values, backgroundColor: color, borderRadius: 4, maxBarThickness: opts.maxBarThickness || 26 }];
+    const key = opts.horizontal ? 'x' : 'y';
+    const max = window.innerWidth < 600 ? 19 : 36;
+    drawChart(id, { kind: 'bar', axis: opts.axis || 'Item', labels, datasets, fmt: fmtFn }, {
         type: 'bar',
-        data: { labels: labels, datasets: [{ label: opts.label || 'Value', data: values, backgroundColor: color, borderRadius: 6, barThickness: opts.barThickness, maxBarThickness: opts.maxBarThickness || 30 }] },
+        data: { labels: labels.map(l => l.length > max ? l.slice(0, max - 2).trimEnd() + '…' : l), datasets },
         options: {
             indexAxis: opts.horizontal ? 'y' : 'x',
             responsive: true, maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: { callbacks: { label: c => (fmtFn ? fmtFn(c.parsed[opts.horizontal ? 'x' : 'y']) : c.parsed[opts.horizontal ? 'x' : 'y']) } }
-            },
-            scales: baseScales({ yZero: !opts.horizontal, xZero: !!opts.horizontal, yCallback: opts.horizontal ? undefined : fmtFn })
+            plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => labels[c[0].dataIndex], label: c => fmtFn(c.parsed[key]) } } },
+            scales: baseScales({ yZero: !opts.horizontal, xZero: !!opts.horizontal, allRows: opts.horizontal, maxTicks: 6,
+                xCallback: opts.horizontal ? (v => (opts.tick || fmtFn)(v)) : undefined, yCallback: opts.horizontal ? undefined : (v => (opts.tick || fmtFn)(v)) })
         }
     });
-    setActionsEnabled(id, true);
 }
 
-function makeDoughnut(id, labels, values, colors, fmtFn) {
-    const c = ensureCanvas(id);
-    if (!c) return;
-    if (!labels.length) return showEmpty(id);
-    destroyChart(id);
+function makeDoughnut(id, labels, values, colors, fmtFn, axisName) {
     const axis = readVar('--text-dim');
-    chartRegistry[id] = new Chart(c.getContext('2d'), {
+    drawChart(id, { kind: 'doughnut', axis: axisName || 'Item', labels, datasets: [{ label: 'Value', data: values }], fmt: fmtFn }, {
         type: 'doughnut',
-        data: { labels: labels, datasets: [{ data: values, backgroundColor: colors, borderColor: readVar('--surface'), borderWidth: 2 }] },
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: readVar('--surface'), borderWidth: 2 }] },
         options: {
-            responsive: true, maintainAspectRatio: false,
-            cutout: '62%',
+            responsive: true, maintainAspectRatio: false, cutout: '62%',
             plugins: {
-                legend: { position: 'right', labels: { color: axis, font: { family: readVar('--font-heading'), size: 11 }, boxWidth: 12, padding: 10 } },
-                tooltip: { callbacks: { label: c => c.label + ': ' + (fmtFn ? fmtFn(c.parsed) : c.parsed.toFixed(1)) } }
+                legend: { position: 'bottom', labels: { color: axis, font: { size: 11 }, boxWidth: 12, padding: 10 } },
+                tooltip: { callbacks: { label: c => c.label + ': ' + fmtFn(c.parsed) } }
             }
         }
     });
-    setActionsEnabled(id, true);
-}
-
-// ─── KPI rendering ──────────────────────────────────────────────────────
-function trend(series) {
-    if (!series || series.length < 2) return null;
-    const a = series[0].value, b = series[series.length - 1].value;
-    return { delta: b - a, pct: a !== 0 ? ((b/a) - 1) * 100 : 0 };
-}
-
-function renderKPIs(data) {
-    const cards = [];
-    const gdp = data.gdpPc.length ? data.gdpPc[data.gdpPc.length - 1].value : null;
-    const gdpT = trend(data.gdpPc);
-    cards.push({ icon: 'mdi:cash-multiple', label: 'GDP per Capita', value: gdp != null ? '$' + Math.round(gdp).toLocaleString() : '—', trend: gdpT && gdp != null ? '+' + gdpT.pct.toFixed(0) + '% over period' : null, dir: gdpT && gdpT.delta > 0 ? 'up' : 'down', color: 'accent', bg: 'accent' });
-
-    const grLast = data.gdpGrowth.length ? data.gdpGrowth[data.gdpGrowth.length - 1] : null;
-    cards.push({ icon: 'mdi:trending-up', label: 'GDP Growth (latest)', value: grLast ? grLast.value.toFixed(1) + '%' : '—', trend: grLast ? 'in ' + grLast.year : null, color: 'accent-green', bg: 'accent-green' });
-
-    const popLast = data.population.length ? data.population[data.population.length - 1] : null;
-    cards.push({ icon: 'mdi:account-group', label: 'Population', value: popLast ? fmt.big(popLast.value) : '—', trend: popLast ? 'in ' + popLast.year : null, color: 'accent-2', bg: 'accent-2' });
-
-    cards.push({ icon: 'mdi:heart-outline', label: 'HDI', value: NATIONAL_HDI.value.toFixed(3), trend: 'rank ' + NATIONAL_HDI.rank + ' (' + NATIONAL_HDI.year + ')', color: 'accent-amber', bg: 'accent-amber' });
-
-    const litLast = data.literacy.length ? data.literacy[data.literacy.length - 1] : null;
-    cards.push({ icon: 'mdi:book-open-page-variant', label: 'Adult Literacy', value: litLast ? litLast.value.toFixed(1) + '%' : '—', trend: litLast ? 'in ' + litLast.year : null, color: 'accent-pink', bg: 'accent-pink' });
-
-    const lifeLast = data.life.length ? data.life[data.life.length - 1] : null;
-    cards.push({ icon: 'mdi:clock-outline', label: 'Life Expectancy', value: lifeLast ? lifeLast.value.toFixed(1) + ' yr' : '—', trend: lifeLast ? 'in ' + lifeLast.year : null, color: 'accent-cyan', bg: 'accent-cyan' });
-
-    const grid = document.getElementById('kpiGrid');
-    grid.innerHTML = cards.map(c => `
-        <div class="kpi-card" style="--kpi-color:var(--${c.color});--kpi-bg:color-mix(in srgb, var(--${c.bg}) 14%, transparent)">
-            <div class="kpi-icon"><iconify-icon icon="${c.icon}" aria-hidden="true"></iconify-icon></div>
-            <div class="kpi-label">${c.label}</div>
-            <div class="kpi-value">${c.value}</div>
-            ${c.trend ? `<div class="kpi-trend ${c.dir||''}">${c.trend}</div>` : ''}
-        </div>
-    `).join('');
-}
-
-// ─── Insights ───────────────────────────────────────────────────────────
-function renderInsights(data) {
-    const out = [];
-    if (data.gdpPc.length >= 2) {
-        const a = data.gdpPc[0], b = data.gdpPc[data.gdpPc.length - 1];
-        const g = ((b.value/a.value - 1) * 100).toFixed(0);
-        out.push(`<strong>GDP per capita</strong> grew ${g}% from $${Math.round(a.value).toLocaleString()} (${a.year}) to $${Math.round(b.value).toLocaleString()} (${b.year}).`);
-    }
-    if (data.life.length >= 2) {
-        const a = data.life[0], b = data.life[data.life.length - 1];
-        out.push(`<strong>Life expectancy</strong> rose ${(b.value-a.value).toFixed(1)} years over the period, from ${a.value.toFixed(1)} (${a.year}) to ${b.value.toFixed(1)} (${b.year}).`);
-    }
-    if (data.infant.length >= 2) {
-        const a = data.infant[0], b = data.infant[data.infant.length - 1];
-        const drop = ((1 - b.value/a.value) * 100).toFixed(0);
-        out.push(`<strong>Infant mortality</strong> declined ${drop}%, from ${a.value.toFixed(0)} to ${b.value.toFixed(0)} per 1,000 live births.`);
-    }
-    if (data.internet.length) {
-        const b = data.internet[data.internet.length - 1];
-        out.push(`<strong>Internet penetration</strong> reached ${b.value.toFixed(1)}% by ${b.year}, driven by affordable mobile data and the Digital India programme.`);
-    }
-    if (data.electricity.length) {
-        const b = data.electricity[data.electricity.length - 1];
-        out.push(`<strong>Electricity access</strong> stood at ${b.value.toFixed(1)}% by ${b.year}: Saubhagya (2017) drove last-mile household electrification.`);
-    }
-    if (data.sectorSrv.length) {
-        const b = data.sectorSrv[data.sectorSrv.length - 1];
-        out.push(`<strong>Services dominate</strong> the economy, contributing ${b.value.toFixed(1)}% of GDP in ${b.year}, a shift away from agriculture-led growth.`);
-    }
-    const grid = document.getElementById('insightsGrid');
-    grid.innerHTML = out.length ? out.map(t => `<div class="insight">${t}</div>`).join('') : '<div class="insight">No insights available for the selected range.</div>';
-}
-
-// ─── Timeline ───────────────────────────────────────────────────────────
-function renderTimeline() {
-    document.getElementById('timeline').innerHTML = TIMELINE.map(t => `
-        <div class="timeline-item">
-            <span class="timeline-year">${t.year}</span>
-            <h4>${t.title}</h4>
-            <p>${t.desc}</p>
-        </div>
-    `).join('');
-}
-
-// ─── Render all ─────────────────────────────────────────────────────────
-function renderAll(data) {
-    renderKPIs(data);
-
-    // GDP Growth (line, single)
-    makeLine('chartGdpGrowth',
-        [{ label: 'GDP Growth', data: data.gdpGrowth.map(d => d.value), borderColor: readVar('--accent-green'), backgroundColor: 'rgba(16,185,129,0.18)', fill: true, tension: 0.3, pointRadius: 2, borderWidth: 2 }],
-        data.gdpGrowth.map(d => d.year), fmt.percent);
-
-    // GDP per Capita (line, single)
-    makeLine('chartGdpPc',
-        [{ label: 'GDP per capita', data: data.gdpPc.map(d => d.value), borderColor: readVar('--accent'), backgroundColor: 'rgba(14,165,233,0.18)', fill: true, tension: 0.3, pointRadius: 2, borderWidth: 2 }],
-        data.gdpPc.map(d => d.year), fmt.dollar);
-
-    // Sector contribution (doughnut, latest year)
-    const sectorLatest = ['sectorAgri','sectorInd','sectorSrv'].map(k => data[k].length ? data[k][data[k].length - 1] : null);
-    if (sectorLatest.every(x => x)) {
-        makeDoughnut('chartSector',
-            ['Agriculture', 'Industry', 'Services'],
-            sectorLatest.map(x => x.value),
-            [readVar('--accent-green'), readVar('--accent-amber'), readVar('--accent')],
-            fmt.percent);
-    } else {
-        showEmpty('chartSector');
-    }
-
-    // Health (multi-line: life + infant; dual-axis would be ideal but keep simple)
-    const lifeLabels = data.life.map(d => d.year);
-    const infantByYear = new Map(data.infant.map(d => [d.year, d.value]));
-    const healthLabels = lifeLabels.filter(y => infantByYear.has(y));
-    if (healthLabels.length) {
-        makeLine('chartHealth',
-            [
-                { label: 'Life Expectancy (yr)', data: healthLabels.map(y => data.life.find(d => d.year === y).value), borderColor: readVar('--accent-cyan'), backgroundColor: 'rgba(34,211,238,0.15)', fill: false, tension: 0.3, pointRadius: 2, borderWidth: 2, yAxisID: 'y' },
-                { label: 'Infant Mortality (/1k)', data: healthLabels.map(y => infantByYear.get(y)), borderColor: readVar('--accent-red'), backgroundColor: 'rgba(239,68,68,0.15)', fill: false, tension: 0.3, pointRadius: 2, borderWidth: 2, yAxisID: 'y' }
-            ],
-            healthLabels, fmt.decimal);
-    } else {
-        showEmpty('chartHealth');
-    }
-
-    // Literacy (line, single)
-    makeLine('chartLiteracy',
-        [{ label: 'Adult Literacy', data: data.literacy.map(d => d.value), borderColor: readVar('--accent-pink'), backgroundColor: 'rgba(236,72,153,0.15)', fill: true, tension: 0.3, pointRadius: 2, borderWidth: 2 }],
-        data.literacy.map(d => d.year), fmt.percent);
-
-    // Access (multi-line: electricity + internet)
-    const elecLabels = data.electricity.map(d => d.year);
-    const intByYear = new Map(data.internet.map(d => [d.year, d.value]));
-    const accLabels = elecLabels.filter(y => intByYear.has(y));
-    if (accLabels.length) {
-        makeLine('chartAccess',
-            [
-                { label: 'Electricity (% pop.)', data: accLabels.map(y => data.electricity.find(d => d.year === y).value), borderColor: readVar('--accent-amber'), backgroundColor: 'rgba(245,158,11,0.15)', fill: false, tension: 0.3, pointRadius: 2, borderWidth: 2 },
-                { label: 'Internet (% pop.)', data: accLabels.map(y => intByYear.get(y)), borderColor: readVar('--accent-2'), backgroundColor: 'rgba(99,102,241,0.15)', fill: false, tension: 0.3, pointRadius: 2, borderWidth: 2 }
-            ],
-            accLabels, fmt.percent);
-    } else {
-        showEmpty('chartAccess');
-    }
-
-    // Infrastructure (vertical bar, hardcoded budget data)
-    makeBar('chartInfra', INFRA_SPENDING.labels, INFRA_SPENDING.values, readVar('--accent-2'), v => '₹' + v.toFixed(2) + 'T', { label: 'Capex (₹ trillion)' });
-
-    // State HDI (horizontal bar, hardcoded UNDP)
-    makeBar('chartHdi', STATE_HDI.states, STATE_HDI.values, readVar('--accent'), v => v.toFixed(3), { label: 'HDI', horizontal: true, maxBarThickness: 22 });
-
-    // CO2 (line)
-    makeLine('chartCo2',
-        [{ label: 'CO₂ per capita (t)', data: data.co2.map(d => d.value), borderColor: readVar('--accent-red'), backgroundColor: 'rgba(239,68,68,0.15)', fill: true, tension: 0.3, pointRadius: 2, borderWidth: 2 }],
-        data.co2.map(d => d.year), fmt.decimal2);
-
-    // Unemployment (line)
-    makeLine('chartUnemp',
-        [{ label: 'Unemployment', data: data.unemployment.map(d => d.value), borderColor: readVar('--accent-violet'), backgroundColor: 'rgba(167,139,250,0.15)', fill: true, tension: 0.3, pointRadius: 2, borderWidth: 2 }],
-        data.unemployment.map(d => d.year), fmt.percent);
-
-    renderInsights(data);
-    document.getElementById('rangeBadge').innerHTML = `<iconify-icon icon="mdi:database-outline" aria-hidden="true"></iconify-icon> World Bank Open Data · ${state.startYear}–${state.endYear}`;
 }
 
 // ─── Export (CSV / PNG) ─────────────────────────────────────────────────
+function csvCell(v) {
+    const s = v === null || v === undefined ? '' : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function toCSV(rows) { return '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
 function chartCSV(id) {
-    const ch = chartRegistry[id];
-    if (!ch) return null;
-    const labels = ch.data.labels;
-    const sets = ch.data.datasets;
-    const head = ['label'].concat(sets.map(s => s.label || 'value'));
-    const rows = labels.map((lab, i) => [lab].concat(sets.map(s => s.data[i] != null ? s.data[i] : '')));
-    return [head.join(',')].concat(rows.map(r => r.join(','))).join('\n');
+    const d = chartData[id];
+    if (!d) return null;
+    const rows = [[d.axis].concat(d.datasets.map(s => s.label))];
+    d.labels.forEach((lab, i) => {
+        if (d.datasets.some(s => has(s.data[i]))) rows.push([lab].concat(d.datasets.map(s => has(s.data[i]) ? s.data[i] : '')));
+    });
+    return toCSV(rows);
 }
-function downloadCSV(id, name) {
-    const csv = chartCSV(id);
-    if (!csv) return;
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    triggerDownload(URL.createObjectURL(blob), name + '_' + state.startYear + '-' + state.endYear + '.csv');
+function saveText(text, filename) {
+    triggerDownload(URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), filename);
     showToast('CSV downloaded');
-}
-function downloadPNG(id, name) {
-    const ch = chartRegistry[id];
-    if (!ch) return;
-    const bg = readVar('--surface');
-    const src = ch.canvas;
-    const off = document.createElement('canvas');
-    off.width = src.width; off.height = src.height;
-    const ctx = off.getContext('2d');
-    ctx.fillStyle = bg || '#1c1c22';
-    ctx.fillRect(0, 0, off.width, off.height);
-    ctx.drawImage(src, 0, 0);
-    triggerDownload(off.toDataURL('image/png'), name + '_' + state.startYear + '-' + state.endYear + '.png');
-    showToast('PNG downloaded');
 }
 function triggerDownload(href, filename) {
     const a = document.createElement('a');
@@ -1125,8 +1069,20 @@ function triggerDownload(href, filename) {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     if (href.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
+function downloadPNG(id, filename) {
+    const ch = chartRegistry[id];
+    if (!ch) return;
+    const off = document.createElement('canvas');
+    off.width = ch.canvas.width; off.height = ch.canvas.height;
+    const ctx = off.getContext('2d');
+    ctx.fillStyle = readVar('--surface') || '#1c1c22';
+    ctx.fillRect(0, 0, off.width, off.height);
+    ctx.drawImage(ch.canvas, 0, 0);
+    triggerDownload(off.toDataURL('image/png'), filename);
+    showToast('PNG downloaded');
+}
 
-// ─── UI helpers ─────────────────────────────────────────────────────────
+// ─── Header, theme and toast ────────────────────────────────────────────
 let toastTimer;
 function showToast(msg) {
     const el = document.getElementById('toast');
@@ -1134,11 +1090,240 @@ function showToast(msg) {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
 }
+function formatDate(d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }); }
 
-function applyTheme(theme) {
+function toggleDropdown(btn) {
+    const li = btn.closest('.has-dropdown');
+    if (!li) return;
+    const open = !li.classList.contains('open');
+    closeDropdowns();
+    li.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeDropdowns() {
+    document.querySelectorAll('.has-dropdown.open').forEach(li => {
+        li.classList.remove('open');
+        li.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+    });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.has-dropdown')) closeDropdowns(); });
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('.has-dropdown.open .nav-trigger');
+    closeDropdowns();
+    if (open) return open.focus();
+    const nav = document.getElementById('navLinks'), btn = document.getElementById('mobileMenuToggle');
+    if (nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+});
+
+function wireCards(nameFor) {
+    document.querySelectorAll('.chart-actions').forEach(grp => {
+        const id = grp.dataset.chart, name = grp.dataset.name;
+        const title = grp.closest('.chart-card').querySelector('h3').textContent.trim();
+        const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
+        csv.setAttribute('aria-label', 'CSV: ' + title);
+        png.setAttribute('aria-label', 'PNG: ' + title);
+        csv.addEventListener('click', () => { const t = chartCSV(id); if (t) saveText(t, nameFor(name) + '.csv'); });
+        png.addEventListener('click', () => downloadPNG(id, nameFor(name) + '.png'));
+    });
+    document.getElementById('mobileMenuToggle').addEventListener('click', e => {
+        const open = document.getElementById('navLinks').classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+}
+
+// ─── Reading a series ───────────────────────────────────────────────────
+function last(rows) { return rows.length ? rows[rows.length - 1] : null; }
+
+// Every calendar year from the first figure to the last, so a gap in the data
+// takes up the space the missing years would have had.
+function lineFrom(data, id, series, fmtFn) {
+    const keys = series.map(s => s.key);
+    const years = keys.flatMap(k => data[k].map(d => d.year));
+    if (!years.length) {
+        return showEmpty(id, keys.every(k => data.failed.has(k)) ? 'The World Bank did not send this series. Reload the page to try again.' : undefined);
+    }
+    const labels = [];
+    for (let y = Math.min(...years); y <= Math.max(...years); y++) labels.push(String(y));
+    const live = series.filter(s => data[s.key].length);
+    makeLine(id, live.map(s => {
+        const by = new Map(data[s.key].map(d => [String(d.year), d.value]));
+        return { label: s.label, color: readVar(s.color), data: labels.map(y => by.has(y) ? by.get(y) : null) };
+    }), labels, fmtFn);
+    const lost = series.filter(s => data.failed.has(s.key)).map(s => s.label);
+    if (lost.length) appendNote(id, 'Not received from the World Bank: ' + lost.join(', ') + '. Reload the page to try again.');
+}
+function appendNote(id, text) {
+    const p = cardOf(id).querySelector('.chart-note');
+    setNote(id, ((p ? p.textContent : '') + ' ' + text).trim());
+}
+
+// ─── KPI rendering ──────────────────────────────────────────────────────
+function renderKPIs(data) {
+    const card = (key, icon, label, show, color) => {
+        const b = last(data[key]);
+        return { icon, label, value: b ? show(b.value) : (data.failed.has(key) ? 'Not received' : 'No figure'), note: b ? 'in ' + b.year : 'for the years chosen', color };
+    };
+    const gdp = card('gdpPc', 'mdi:cash-multiple', 'GDP per person, current US$', fmt.dollar, 'accent');
+    const a = data.gdpPc[0], b = last(data.gdpPc);
+    if (a && b && a !== b) gdp.note = 'in ' + b.year + ', ' + (b.value >= a.value ? 'up ' : 'down ') + Math.abs((b.value / a.value - 1) * 100).toFixed(0) + '% from ' + a.year;
+    const cards = [
+        gdp,
+        card('gdpGrowth', 'mdi:trending-up', 'GDP growth', fmt.percent, 'accent-green'),
+        card('population', 'mdi:account-group', 'Population', fmt.people, 'accent-2'),
+        { icon: 'mdi:heart-outline', label: 'Human Development Index', value: fmt.hdi(NATIONAL_HDI.value), note: 'in ' + NATIONAL_HDI.year + ', rank ' + NATIONAL_HDI.rank + ' of ' + NATIONAL_HDI.of + ' (UNDP, 2026 report)', color: 'accent-amber' },
+        card('literacy', 'mdi:book-open-page-variant', 'Adult literacy', fmt.percent, 'accent-pink'),
+        card('life', 'mdi:clock-outline', 'Life expectancy', v => v.toFixed(1) + ' years', 'accent-cyan')
+    ];
+    document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="kpi-card" style="--kpi-color:var(--${c.color});--kpi-bg:color-mix(in srgb, var(--${c.color}) 14%, transparent)">
+            <div class="kpi-icon"><iconify-icon icon="${c.icon}" aria-hidden="true"></iconify-icon></div>
+            <div class="kpi-label">${esc(c.label)}</div>
+            <div class="kpi-value">${esc(c.value)}</div>
+            <div class="kpi-trend">${esc(c.note)}</div>
+        </div>
+    `).join('');
+}
+
+// ─── Insights ───────────────────────────────────────────────────────────
+// Each sentence is worked out from the two years it names, so it stays true
+// when a reader picks a period in which the figure fell.
+function change(a, b, unit, dp) {
+    // Work from the rounded figures, so the difference agrees with the two values printed beside it.
+    const d = Number((Number(b.toFixed(dp)) - Number(a.toFixed(dp))).toFixed(dp));
+    if (d === 0) return 'the same to ' + (dp ? dp + ' decimal place' + (dp > 1 ? 's' : '') : 'the nearest whole number');
+    return (d > 0 ? 'a rise of ' : 'a fall of ') + Math.abs(d).toFixed(dp) + ' ' + unit;
+}
+function pair(rows, build, single) {
+    if (!rows.length) return null;
+    const a = rows[0], b = last(rows);
+    return a === b ? single(b) : build(a, b);
+}
+function renderInsights(data) {
+    const out = [
+        pair(data.gdpPc,
+            (a, b) => {
+                const pct = Number(((b.value / a.value - 1) * 100).toFixed(0));
+                return `<strong>GDP per person</strong> was ${fmt.dollar(a.value)} in ${a.year} and ${fmt.dollar(b.value)} in ${b.year}, ${pct === 0 ? 'almost unchanged' : (pct > 0 ? 'a rise of ' : 'a fall of ') + Math.abs(pct) + '%'}. These are current US dollars, so the change includes inflation and movements in the exchange rate.`;
+            },
+            b => `<strong>GDP per person</strong> was ${fmt.dollar(b.value)} in ${b.year}, in current US dollars.`),
+        pair(data.life,
+            (a, b) => `<strong>Life expectancy</strong> at birth was ${a.value.toFixed(1)} years in ${a.year} and ${b.value.toFixed(1)} years in ${b.year}, ${change(a.value, b.value, 'years', 1)}.`,
+            b => `<strong>Life expectancy</strong> at birth was ${b.value.toFixed(1)} years in ${b.year}.`),
+        pair(data.infant,
+            (a, b) => `<strong>Infant mortality</strong> was ${a.value.toFixed(1)} deaths per 1,000 live births in ${a.year} and ${b.value.toFixed(1)} in ${b.year}, ${change(a.value, b.value, 'per 1,000', 1)}.`,
+            b => `<strong>Infant mortality</strong> was ${b.value.toFixed(1)} deaths per 1,000 live births in ${b.year}.`),
+        pair(data.internet,
+            (a, b) => `<strong>Internet use</strong> stood at ${b.value.toFixed(1)}% of people in ${b.year}, compared with ${a.value.toFixed(1)}% in ${a.year}.`,
+            b => `<strong>Internet use</strong> stood at ${b.value.toFixed(1)}% of people in ${b.year}.`),
+        pair(data.electricity,
+            (a, b) => `<strong>Electricity</strong> reached ${b.value.toFixed(1)}% of people in ${b.year}, compared with ${a.value.toFixed(1)}% in ${a.year}.`,
+            b => `<strong>Electricity</strong> reached ${b.value.toFixed(1)}% of people in ${b.year}.`)
+    ];
+    const s = sectorYear(data);
+    if (s) out.push(`<strong>Services</strong> made up ${s.srv.toFixed(1)}% of GDP in ${s.year}, industry ${s.ind.toFixed(1)}% and agriculture ${s.agri.toFixed(1)}%.`);
+    const list = out.filter(Boolean);
+    document.getElementById('insightsGrid').innerHTML = (list.length ? list : ['There are no figures for the years chosen.']).map(t => `<div class="insight">${t}</div>`).join('');
+}
+
+// The latest year for which all three sectors have a figure.
+function sectorYear(data) {
+    const by = k => new Map(data[k].map(d => [d.year, d.value]));
+    const a = by('sectorAgri'), i = by('sectorInd'), v = by('sectorSrv');
+    const years = [...a.keys()].filter(y => i.has(y) && v.has(y));
+    if (!years.length) return null;
+    const year = Math.max(...years);
+    return { year, agri: a.get(year), ind: i.get(year), srv: v.get(year), rest: 100 - a.get(year) - i.get(year) - v.get(year) };
+}
+
+// ─── Timeline ───────────────────────────────────────────────────────────
+function renderTimeline() {
+    document.getElementById('timelineRange').textContent = TIMELINE[0].year + ' to ' + TIMELINE[TIMELINE.length - 1].year;
+    document.getElementById('timeline').innerHTML = TIMELINE.map(t => `
+        <div class="timeline-item">
+            <span class="timeline-year">${t.year}</span>
+            <h3>${esc(t.title)}</h3>
+            <p>${esc(t.desc)}${t.src ? ` <a href="${esc(t.src)}" target="_blank" rel="noopener" aria-label="Source: ${esc(t.title)}">Source</a>` : ''}</p>
+        </div>
+    `).join('');
+}
+
+// ─── Render all ─────────────────────────────────────────────────────────
+function renderAll(data) {
+    document.querySelectorAll('.chart-note').forEach(p => { p.textContent = ''; });
+    renderKPIs(data);
+
+    lineFrom(data, 'chartGdpGrowth', [{ key: 'gdpGrowth', label: 'GDP growth (annual %)', color: '--accent-green' }], fmt.percent);
+    lineFrom(data, 'chartGdpPc', [{ key: 'gdpPc', label: 'GDP per person (current US$)', color: '--accent' }], fmt.dollar);
+    lineFrom(data, 'chartHealth', [
+        { key: 'life', label: 'Life expectancy (years)', color: '--accent-cyan' },
+        { key: 'infant', label: 'Infant deaths per 1,000 live births', color: '--accent-red' }
+    ], fmt.decimal);
+    lineFrom(data, 'chartLiteracy', [{ key: 'literacy', label: 'Adult literacy (%)', color: '--accent-pink' }], fmt.percent);
+    if (chartData.chartLiteracy) appendNote('chartLiteracy', 'Literacy comes from censuses and household surveys in some years only. The figures use different surveys, so small changes from one year to the next may come from the change of survey.');
+    lineFrom(data, 'chartAccess', [
+        { key: 'electricity', label: 'Access to electricity (% of people)', color: '--accent-amber' },
+        { key: 'internet', label: 'Using the internet (% of people)', color: '--accent-2' }
+    ], fmt.percent);
+    lineFrom(data, 'chartCo2', [{ key: 'co2', label: 'CO₂ per person (tonnes)', color: '--accent-red' }], fmt.tonnes);
+    if (chartData.chartCo2) appendNote('chartCo2', 'Emissions from land use, land-use change and forestry are left out.');
+    lineFrom(data, 'chartUnemp', [{ key: 'unemployment', label: 'Unemployment (% of labour force)', color: '--accent-violet' }], fmt.percent);
+    if (chartData.chartUnemp) appendNote('chartUnemp', 'This is the International Labour Organization\'s modelled estimate. It differs from the rate in the Periodic Labour Force Survey.');
+
+    const s = sectorYear(data);
+    if (s) {
+        const rows = [['Agriculture, forestry and fishing', s.agri, '--accent-green'], ['Industry and construction', s.ind, '--accent-amber'], ['Services', s.srv, '--accent']];
+        if (s.rest > 0.05) rows.push(['Net product taxes and other items', s.rest, '--text-muted']);
+        makeDoughnut('chartSector', rows.map(r => r[0]), rows.map(r => r[1]), rows.map(r => readVar(r[2])), fmt.percent, 'Part of GDP');
+        setNote('chartSector', 'Shares are for ' + s.year + ', the latest year in the period chosen with all three sectors. ' + (s.rest > 0.05 ? 'The last slice is what remains of GDP after the three sectors.' : ''));
+    } else {
+        showEmpty('chartSector', ['sectorAgri', 'sectorInd', 'sectorSrv'].some(k => data.failed.has(k)) ? 'The World Bank did not send all three sector series. Reload the page to try again.' : undefined);
+    }
+
+    const shown = BUDGET.heads.reduce((t, h) => t + h[1], 0);
+    makeBar('chartInfra', BUDGET.heads.map(h => h[0]), BUDGET.heads.map(h => h[1] / 1e5), readVar('--accent-2'), fmt.lakhCrore,
+        { label: 'Capital expenditure (₹ lakh crore)', axis: 'Budget demand', horizontal: true, tick: v => v.toFixed(1) });
+    setNote('chartInfra', 'Budget Estimates for ' + BUDGET.year + '. One lakh crore is one trillion. The nine largest entries make up ' + (shown / BUDGET.totalCrore * 100).toFixed(0) + '% of the total of ' + fmt.lakhCrore(BUDGET.totalCrore / 1e5) + '.');
+
+    const hdi = Object.entries(STATE_HDI.values).concat([['India', STATE_HDI.india]]).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+    makeBar('chartHdi', hdi.map(h => h[0]), hdi.map(h => h[1]), hdi.map(h => readVar(h[0] === 'India' ? '--accent-amber' : '--accent')), fmt.hdi,
+        { label: 'HDI, ' + STATE_HDI.year, axis: 'State or union territory', horizontal: true, maxBarThickness: 16, tick: v => v.toFixed(1) });
+    setNote('chartHdi', 'Values are for ' + STATE_HDI.year + ' and the bar for India is shaded differently. Global Data Lab lists Dadra and Nagar Haveli and Daman and Diu separately and has no entry for Ladakh. UNDP has since revised India\'s own series, so these values should not be set beside the ' + NATIONAL_HDI.year + ' national figure above.');
+
+    renderInsights(data);
+    renderDataLine(data);
+    document.getElementById('rangeBadge').innerHTML = '<iconify-icon icon="mdi:database-outline" aria-hidden="true"></iconify-icon> World Bank Open Data, ' + state.startYear + ' to ' + state.endYear;
+}
+
+function renderDataLine(data) {
+    const years = Object.keys(INDICATORS).filter(k => data[k].length).map(k => last(data[k]).year);
+    let text = 'World Bank figures retrieved on <strong>' + formatDate(new Date(data.retrieved)) + '</strong>.';
+    if (data.updated) text += ' The World Bank last updated them on <strong>' + formatDate(new Date(data.updated + 'T06:00:00Z')) + '</strong>.';
+    if (years.length) {
+        const lo = Math.min(...years), hi = Math.max(...years);
+        text += ' For the period chosen, the latest figure is for ' + (lo === hi ? lo : 'a year from ' + lo + ' to ' + hi + ', depending on the indicator') + '.';
+    }
+    if (data.failed.size) text += ' Not received: ' + [...data.failed].map(k => esc(INDICATORS[k].label)).join(', ') + '.';
+    document.getElementById('dataLine').innerHTML = text;
+}
+
+function fileName(name) { return 'india-' + name + '_' + state.startYear + '-' + state.endYear; }
+
+// Every World Bank figure for the period chosen, one row per indicator and year.
+function allCSV() {
+    const rows = [['Indicator', 'World Bank code', 'Unit', 'Year', 'Value']];
+    Object.entries(INDICATORS).forEach(([k, i]) => state.data[k].forEach(d => rows.push([i.label, i.code, i.unit, d.year, d.value])));
+    return toCSV(rows);
+}
+
+// ─── UI helpers ─────────────────────────────────────────────────────────
+function applyTheme(theme, chosen) {
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('idi.theme', theme); } catch (_) {}
+    if (chosen) {
+        state.themeChosen = true;
+        try { localStorage.setItem('idi.theme', theme); } catch (_) {}
+    }
     if (state.data) renderAll(state.data);
     writeStateToURL();
 }
@@ -1154,46 +1339,35 @@ function populateYearSelect(id, selected) {
     }
 }
 
-function setLoading(on) {
-    document.getElementById('loadingState').style.display = on ? 'block' : 'none';
-    if (on) document.getElementById('errorMsg').style.display = 'none';
+function show(what) {
+    document.getElementById('loadingState').style.display = what === 'loading' ? 'block' : 'none';
+    document.getElementById('errorMsg').style.display = what === 'error' ? 'block' : 'none';
+    if (what !== 'loading') document.getElementById('dashboardContent').style.display = what === 'content' ? 'block' : 'none';
+    document.getElementById('downloadAll').disabled = what !== 'content';
 }
-function setError(on) {
-    document.getElementById('errorMsg').style.display = on ? 'block' : 'none';
-    document.getElementById('loadingState').style.display = 'none';
-    if (on) document.getElementById('dashboardContent').style.display = 'none';
-}
-
-// ─── Mobile menu / dropdowns ────────────────────────────────────────────
-function toggleDropdown(btn) {
-    if (window.innerWidth > 880) return;
-    const li = btn.closest('.has-dropdown');
-    if (!li) return;
-    const open = li.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-document.addEventListener('click', e => {
-    if (!e.target.closest('.im-header')) document.querySelectorAll('.has-dropdown.open').forEach(li => li.classList.remove('open'));
-});
 
 // ─── Orchestration ──────────────────────────────────────────────────────
+let loadToken = 0;
 async function loadAndRender() {
-    setLoading(true);
+    const token = ++loadToken;
+    show('loading');
+    let data;
     try {
-        state.data = await loadAll(state.startYear, state.endYear);
-        renderAll(state.data);
-        document.getElementById('dashboardContent').style.display = 'block';
-        setLoading(false);
-        writeStateToURL();
+        data = await loadAll(state.startYear, state.endYear);
     } catch (err) {
         console.error('Load failed:', err);
-        setError(true);
+        if (token === loadToken) show('error');
+        return;
     }
+    if (token !== loadToken) return; // a newer choice of years is on its way
+    state.data = data;
+    show('content');
+    renderAll(data);
+    writeStateToURL();
 }
 
 function wireEvents() {
-    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
-
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark', true));
     document.getElementById('startYear').addEventListener('change', e => {
         state.startYear = parseInt(e.target.value, 10);
         if (state.endYear < state.startYear) { state.endYear = state.startYear; populateYearSelect('endYear', state.endYear); }
@@ -1204,35 +1378,19 @@ function wireEvents() {
         if (state.endYear < state.startYear) { state.startYear = state.endYear; populateYearSelect('startYear', state.startYear); }
         loadAndRender();
     });
-
     document.getElementById('retryBtn').addEventListener('click', loadAndRender);
     document.getElementById('printBtn').addEventListener('click', () => window.print());
-
+    document.getElementById('downloadAll').addEventListener('click', () => { if (state.data) saveText(allCSV(), fileName('development-indicators') + '.csv'); });
     document.getElementById('copyLink').addEventListener('click', async () => {
         writeStateToURL();
         try { await navigator.clipboard.writeText(window.location.href); showToast('Link copied'); }
         catch (_) { showToast(window.location.href); }
     });
-
-    document.querySelectorAll('.chart-actions').forEach(grp => {
-        const id = grp.dataset.chart, name = grp.dataset.name;
-        const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
-        if (csv) csv.addEventListener('click', () => downloadCSV(id, name));
-        if (png) png.addEventListener('click', () => downloadPNG(id, name));
-    });
-
-    document.getElementById('mobileMenuToggle').addEventListener('click', e => {
-        const nav = document.getElementById('navLinks');
-        const open = nav.classList.toggle('open');
-        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    // Respect device theme changes if user hasn't set a manual preference
+    wireCards(fileName);
+    // Follow the device until the reader picks a theme.
     if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-            try {
-                if (!localStorage.getItem('idi.theme')) applyTheme(e.matches ? 'light' : 'dark');
-            } catch (_) {}
+            if (!state.themeChosen) applyTheme(e.matches ? 'light' : 'dark', false);
         });
     }
 }
