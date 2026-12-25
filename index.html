@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Content Security Policy -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.worldbank.org https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.worldbank.org https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
 
 <!-- Google Analytics (anonymised) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRCMEB9TBW"></script>
@@ -39,523 +39,81 @@
 
 <!-- Inline SVG favicon -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230EA5E9'/><text x='16' y='22' text-anchor='middle' font-family='Inter,sans-serif' font-size='18' font-weight='700' fill='%23ffffff'>I</text></svg>">
-<meta name="theme-color" content="#0EA5E9">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
 
 <!-- Fonts (Amaranth + Inter + JetBrains Mono, ImpactMojo system) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js" integrity="sha384-AHF+HMl7n6rnxpGtc0m1GC4gbze5HBukSLiGcfXpNnyu/iwLzDYpWj03Gv0z6WgU" crossorigin="anonymous"></script>
 
+<script>
+/* The theme is set before anything is painted. The bar changes it later. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('idi.theme'); } catch (e) {}
+  // Links copied from this page used to carry the theme.
+  var q = /[?&]theme=(dark|light)(&|$)/.exec(location.search);
+  if (q) t = q[1];
+  if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preload" href="site-chrome/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site-chrome/site-chrome.css">
+<link rel="stylesheet" href="site-chrome/data-site.css">
 <style>
-:root, [data-theme="dark"] {
-    --bg: #0c0c0f;
-    --surface: #141418;
-    --surface-2: #1c1c22;
-    --surface-3: #26262e;
-    --border: rgba(255,255,255,.08);
-    --grid: rgba(148,163,184,0.12);
-    --text: #e4e4ec;
-    --text-dim: #9898a8;
-    --text-muted: #9296a8;   /* was #5c5c6e, 2.32:1 on the dark surfaces */
-    --accent: #0EA5E9;
-    --accent-2: #6366F1;
-    --accent-green: #10B981;
-    --accent-amber: #F59E0B;
-    --accent-red: #F87171;    /* was #EF4444, 4.04:1 */
-    --accent-red-fill: #B02020;  /* a fill that carries white ink; it does
-                                    not flip with the theme, because ink on a
-                                    dark card and a fill under white ink want
-                                    opposite ends of the same scale */
-    --accent-pink: #EC4899;
-    --accent-cyan: #22D3EE;
-    --accent-violet: #A78BFA;
-    --header-bg: rgba(15, 23, 42, 0.95);
-    --hero-grad: linear-gradient(135deg, #1e3a5f 0%, #0c0c0f 100%);
-    --shadow: 0 8px 24px rgba(0,0,0,.35);
-    --radius: 12px;
-    --radius-sm: 8px;
-    --font-body: 'Amaranth', 'Inter', system-ui, sans-serif;
-    --font-heading: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-}
-
-[data-theme="light"] {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --surface-3: #e2e8f0;
-    --border: rgba(15,23,42,.10);
-    --grid: rgba(100,116,139,0.18);
-    --text: #0f172a;
-    --text-dim: #475569;
-    --text-muted: #64748b;
-    /* Second token block, declared after the first and therefore the one that
-       wins. These are the status inks used on a tint of themselves -- the ink
-       of every status pill and delta figure -- and measured on those tints
-       they ran 2.63 to 3.91:1. Darkened to clear AA; the first block above is
-       dead weight either way. */
-    --accent: #075985;
-    --accent-2: #4338CA;
-    --accent-green: #036B4E;
-    --accent-amber: #8F4A06;
-    --accent-red: #B02020;
-    --accent-pink: #A3175C;
-    --accent-cyan: #0891b2;
-    --accent-violet: #6D28D9;
-    --header-bg: rgba(255, 255, 255, 0.92);
-    --hero-grad: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
-    --shadow: 0 4px 12px rgba(15,23,42,.08);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-    font-family: var(--font-body);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-    transition: background 0.2s, color 0.2s;
-}
-
-h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; }
-code, pre, .mono { font-family: var(--font-mono); }
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* ── ImpactMojo Header ──────────────────────────────────────── */
-.im-header {
-    background: var(--header-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 100;
-}
-.nav-container {
-    max-width: 1280px; margin: 0 auto; padding: 0 1.25rem;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px; gap: 1rem;
-}
-.logo-link { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text); }
-.logo-mark { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; color: white; font-size: 0.9rem; font-family: var(--font-heading); }
-.logo-text { font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
-.logo-text small { color: var(--text-dim); font-weight: 500; font-size: 0.72rem; display: block; margin-top: 1px; }
-
-.nav-links { display: flex; gap: 0.25rem; align-items: center; list-style: none; }
-.nav-links > li > a, .nav-links > li > .nav-trigger {
-    display: inline-flex; align-items: center; gap: 0.25rem;
-    padding: 0.45rem 0.75rem; font-size: 0.85rem; font-weight: 500;
-    color: var(--text-dim); border-radius: 8px;
-    font-family: var(--font-heading); cursor: pointer;
-    background: none; border: none;
-    transition: color 0.15s, background 0.15s;
-}
-.nav-links > li > a:hover, .nav-links > li > .nav-trigger:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); text-decoration: none; }
-.has-dropdown { position: relative; }
-.dropdown-menu {
-    position: absolute; top: 100%; left: 0;
-    min-width: 200px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 0.4rem; list-style: none; box-shadow: var(--shadow);
-    opacity: 0; visibility: hidden; transform: translateY(8px);
-    transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
-}
-.has-dropdown:hover .dropdown-menu, .has-dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity 0.15s, transform 0.15s; }
-.dropdown-menu li a { display: block; padding: 0.55rem 0.75rem; color: var(--text-dim); font-size: 0.85rem; border-radius: 6px; }
-.dropdown-menu li a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); text-decoration: none; }
-
-.nav-actions { display: flex; gap: 0.4rem; align-items: center; }
-.btn-icon, .btn-ghost {
-    background: transparent; color: var(--text-dim);
-    border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.45rem 0.75rem; font-size: 0.8rem; font-weight: 500;
-    font-family: var(--font-heading); cursor: pointer;
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    transition: all 0.15s;
-}
-.btn-icon { padding: 0.45rem 0.55rem; }
-.btn-ghost:hover, .btn-icon:hover { color: var(--accent); border-color: var(--accent); }
-.btn-icon iconify-icon, .btn-ghost iconify-icon { font-size: 1rem; }
-.theme-toggle .icon-light, .theme-toggle .icon-dark { display: none; }
-[data-theme="dark"] .theme-toggle .icon-light { display: inline; }
-[data-theme="light"] .theme-toggle .icon-dark { display: inline; }
-
-.mobile-menu-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; width: 38px; height: 38px; cursor: pointer; color: var(--text-dim); }
-.mobile-menu-toggle iconify-icon { font-size: 1.25rem; vertical-align: middle; }
-
-/* ── Hero ─────────────────────────────────────────────────── */
-.hero {
-    background: var(--hero-grad);
-    border-bottom: 1px solid var(--border);
-    padding: 2.5rem 1.5rem 2rem;
-    text-align: center;
-}
-.hero h1 { font-size: 2.25rem; line-height: 1.15; margin-bottom: 0.4rem; }
-.hero h1 span { color: var(--accent); }
-.hero p { color: var(--text-dim); font-size: 1rem; max-width: 680px; margin: 0 auto; }
-.badge {
-    display: inline-flex; align-items: center; gap: 0.35rem;
-    background: color-mix(in srgb, var(--accent) 18%, transparent);
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    padding: 0.25rem 0.85rem; border-radius: 999px;
-    font-size: 0.78rem; margin-top: 0.85rem; font-family: var(--font-heading);
-}
-
-main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
-
-/* ── Controls ─────────────────────────────────────────────── */
-.controls {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;
-    margin-bottom: 1.5rem; padding: 0.9rem 1rem;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-.controls label { font-size: 0.82rem; color: var(--text-dim); font-family: var(--font-heading); display: inline-flex; align-items: center; gap: 0.4rem; }
-.controls select {
-    background: var(--bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 6px;
-    padding: 0.35rem 0.55rem; font-size: 0.82rem;
-    font-family: var(--font-heading); cursor: pointer;
-}
+/* The shared rules are in site-chrome/data-site.css. */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .75rem; margin-bottom: 1.5rem; padding: .8rem 0; border-top: 2px solid var(--text); border-bottom: 1px solid var(--border); font-size: .9rem; color: var(--text-dim); }
+.controls label { display: inline-flex; align-items: center; gap: .5rem; }
+.controls select, .btn-ghost { min-height: 40px; padding: 0 .75rem; border: 1px solid var(--border-strong); border-radius: 0; background: var(--bg); color: var(--text); font-size: .9rem; }
+.btn-ghost:hover:not(:disabled) { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+.btn-ghost:disabled { color: var(--text-muted); border-color: var(--border); cursor: not-allowed; }
 .spacer { flex: 1; }
-
-/* ── KPI Cards ────────────────────────────────────────────── */
-.section-title {
-    display: flex; align-items: center; gap: 0.55rem;
-    font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700;
-    color: var(--text); margin: 1.75rem 0 1rem; padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--border);
-}
-.section-title iconify-icon { color: var(--accent); font-size: 1.3rem; }
-.section-title small { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; margin-left: auto; font-family: var(--font-body); }
-
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.85rem;
-}
-.kpi-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.1rem 1.15rem;
-    display: flex; flex-direction: column; gap: 0.5rem;
-    position: relative; overflow: hidden;
-}
-.kpi-card::before {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0;
-    height: 3px; background: var(--kpi-color, var(--accent));
-    opacity: 0.7;
-}
-.kpi-icon {
-    width: 36px; height: 36px; border-radius: 9px;
-    display: grid; place-items: center;
-    background: var(--kpi-bg, color-mix(in srgb, var(--accent) 14%, transparent));
-    color: var(--kpi-color, var(--accent));
-    font-size: 1.15rem;
-}
-.kpi-label { font-size: 0.78rem; color: var(--text-dim); font-family: var(--font-heading); font-weight: 500; }
-.kpi-value { font-size: 1.65rem; font-weight: 700; color: var(--text); font-family: var(--font-heading); line-height: 1; }
-.kpi-trend { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-heading); }
-.kpi-trend.up { color: var(--accent-green); }
-.kpi-trend.down { color: var(--accent-red); }
-
-/* ── Charts ───────────────────────────────────────────────── */
-.charts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: 1.25rem;
-}
-.charts-grid.two-col { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-.chart-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.15rem 1.25rem 1.35rem;
-}
-.chart-card.span-2 { grid-column: span 2; }
-@media (max-width: 880px) { .chart-card.span-2 { grid-column: auto; } }
-.chart-card-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem; }
-.chart-card-head h3 { font-size: 0.95rem; color: var(--text); margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
-.chart-card-head h3 iconify-icon { color: var(--accent); font-size: 1.1rem; }
-.chart-actions { display: flex; gap: 0.25rem; }
-.chart-actions button {
-    background: transparent; color: var(--text-muted);
-    border: 1px solid var(--border); border-radius: 6px;
-    padding: 0.18rem 0.5rem; font-size: 0.7rem; font-family: var(--font-heading);
-    cursor: pointer; font-weight: 500;
-    transition: color 0.15s, border-color 0.15s;
-}
-.chart-actions button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
-.chart-actions button:disabled { opacity: 0.4; cursor: not-allowed; }
-.chart-wrap { position: relative; width: 100%; height: 280px; }
-.chart-wrap.tall { height: 360px; }
-.chart-wrap.states { height: 860px; }
-.chart-empty { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1rem; }
-
-/* ── Timeline ─────────────────────────────────────────────── */
-.timeline { position: relative; padding-left: 1.5rem; }
-.timeline::before {
-    content: ''; position: absolute; left: 0.45rem; top: 0.5rem; bottom: 0.5rem;
-    width: 2px; background: var(--border);
-}
-.timeline-item { position: relative; padding-bottom: 1.5rem; }
-.timeline-item::before {
-    content: ''; position: absolute; left: -1.4rem; top: 0.45rem;
-    width: 12px; height: 12px; border-radius: 50%;
-    background: var(--accent); border: 3px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--border);
-}
-.timeline-year {
-    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-    color: var(--accent); display: inline-block; padding: 0.1rem 0.5rem;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    border-radius: 4px; margin-bottom: 0.3rem;
-}
-.timeline-item h3 { font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--text); }
-.timeline-item p { font-size: 0.85rem; color: var(--text-dim); }
-
-/* ── Insights ─────────────────────────────────────────────── */
-.insights {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 0.85rem;
-}
-.insight {
-    background: var(--surface); border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    padding: 0.95rem 1.15rem; font-size: 0.88rem; line-height: 1.55;
-}
-.insight strong { color: var(--accent); font-family: var(--font-heading); }
-
-/* ── Footer ───────────────────────────────────────────────── */
-.im-footer {
-    margin-top: 3rem; padding: 2rem 1.5rem;
-    border-top: 1px solid var(--border);
-    text-align: center; color: var(--text-dim); font-size: 0.85rem;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem;
-}
-.im-footer iconify-icon { color: var(--accent); font-size: 1.1rem; }
-.im-footer .sep { color: var(--text-muted); }
-.im-footer .im-footer-contact { flex-basis: 100%; max-width: 46rem; margin: 0.4rem auto 0; line-height: 1.6; }
-.im-footer .im-footer-contact a { text-decoration: underline; text-underline-offset: 2px; }
-
-/* ── Loading / error ──────────────────────────────────────── */
-.loading { text-align: center; padding: 3rem 1rem; color: var(--text-dim); }
-.loading-spinner {
-    display: inline-block; width: 36px; height: 36px;
-    border: 3px solid var(--border); border-top-color: var(--accent);
-    border-radius: 50%; animation: spin 0.8s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-.error-msg {
-    background: color-mix(in srgb, var(--accent-red) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent-red) 35%, transparent);
-    color: var(--accent-red); padding: 1.25rem; border-radius: var(--radius);
-    text-align: center; display: none; margin-bottom: 1.5rem;
-}
-.error-msg button {
-    margin-top: 0.7rem; background: var(--accent-red-fill); color: white;
-    border: none; padding: 0.5rem 1rem; border-radius: 6px;
-    font-size: 0.85rem; font-family: var(--font-heading); cursor: pointer; font-weight: 600;
-}
-
-.toast {
-    position: fixed; bottom: 1.5rem; left: 50%;
-    transform: translateX(-50%) translateY(120%);
-    background: var(--surface); color: var(--text);
-    border: 1px solid var(--border); padding: 0.55rem 1rem;
-    border-radius: var(--radius-sm); font-size: 0.85rem;
-    z-index: 1000; box-shadow: var(--shadow);
-    transition: transform 0.25s ease; pointer-events: none;
-}
-.toast.show { transform: translateX(-50%) translateY(0); }
-
-/* ── Mobile ───────────────────────────────────────────────── */
-@media (max-width: 880px) {
-    .nav-links { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); flex-direction: column; padding: 0.75rem; gap: 0.25rem; }
-    .nav-links.open { display: flex; }
-    .nav-links > li { width: 100%; }
-    .nav-links > li > a, .nav-links > li > .nav-trigger { width: 100%; justify-content: space-between; }
-    .has-dropdown .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; padding: 0 0 0 1rem; max-height: 0; overflow: hidden; transition: max-height 0.2s; border: none; }
-    .has-dropdown.open .dropdown-menu { max-height: 400px; }
-    .mobile-menu-toggle { display: inline-grid; place-items: center; }
-}
+.timeline-item { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1.25rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--border); }
+.timeline-year { grid-row: 1 / span 2; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; line-height: 1.3; color: var(--accent); }
+.timeline-item h3 { font-size: 1.12rem; line-height: 1.3; }
+.timeline-item p { grid-column: 2; margin-top: .25rem; max-width: 46rem; font-size: .95rem; color: var(--text-dim); }
 @media (max-width: 600px) {
-    .hero h1 { font-size: 1.5rem; }
-    .charts-grid, .charts-grid.two-col { grid-template-columns: 1fr; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .insights { grid-template-columns: 1fr; }
-    .controls { flex-direction: column; align-items: stretch; }
-    .controls .spacer { display: none; }
-    /* `display: none` takes the label out of the accessibility tree as well
-       as off the screen, so below 600px this link and this button became
-       icon-only controls with no accessible name at all. Hide it visually and
-       keep it announced. */
-    .nav-actions .btn-ghost span,
-    .nav-actions .btn-icon span {
-        position: absolute;
-        width: 1px; height: 1px;
-        padding: 0; margin: -1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border: 0;
-    }
+  .spacer { display: none; }
+  .controls .btn-ghost { flex: 1 1 auto; }
+  .timeline-item { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0 .9rem; }
 }
-
-@media print {
-    .im-header, .controls, .chart-actions, .toast, .nav-actions { display: none !important; }
-    body { background: white !important; color: black !important; }
-    .chart-card, .kpi-card, .insight, .timeline-item { break-inside: avoid; }
-    section, .chart-card, .kpi-card { page-break-inside: avoid; }
-    .hero { background: white !important; padding: 1rem 0 !important; }
-    .hero h1, .hero h1 span, .badge, .kpi-value, .insight strong, .section-title, .chart-card h3 { color: black !important; }
-    .badge { background: white !important; border-color: #ccc !important; }
-    .chart-wrap { height: 220px; }
-    .im-footer a { color: black !important; }
-}
-
-/* A link inside a source line, distinguished from the sentence around it by
-   colour alone: 1.1:1 against its own text. */
-.source a, .src a, footer a, .footnote a, .meta a {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-/* ── Tables, notes and focus ──────────────────────────────── */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 200; background: var(--surface); color: var(--text); padding: 0.6rem 1rem; border: 2px solid var(--accent); border-radius: 0 0 8px 8px; }
-.skip-link:focus { top: 0; }
-a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.chart-card { min-width: 0; }
-.chart-note { margin-top: 0.75rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-dim); font-family: var(--font-heading); }
-.data-line { margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-heading); }
-.data-line strong { color: var(--text); }
-.data-line a, .chart-source a, .error-msg a, .hero p a, .timeline-item a { text-decoration: underline; text-underline-offset: 0.18em; }
-details.data-table { margin-top: 0.75rem; font-family: var(--font-heading); font-size: 0.82rem; }
-details.data-table summary { cursor: pointer; color: var(--accent); padding: 0.35rem 0; width: fit-content; }
-.table-scroll { overflow: auto; max-height: 320px; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.35rem; }
-.data-table table { border-collapse: collapse; width: 100%; }
-.data-table th, .data-table td { padding: 0.35rem 0.65rem; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; }
-.data-table th:first-child { text-align: left; }
-.data-table thead th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; }
-.chart-card-head { align-items: flex-start; }
-.chart-actions button { min-height: 28px; min-width: 40px; }
-@media (min-width: 881px) { .has-dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); } }
-@media (max-width: 600px) { .chart-actions button { min-height: 36px; min-width: 44px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .loading-spinner { animation-duration: 3s; } }
-
-.toast:not(.show) { visibility: hidden; }
-.charts-grid.follow { margin-top: 1.25rem; }
+@media print { .controls { display: none; } .timeline-item { break-inside: avoid; } }
 </style>
+<script src="site-chrome/site-chrome.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the content</a>
 
+<div class="im-bar-slot" data-im-bar data-theme-key="idi.theme"><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
+
 <noscript>
-<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:1rem;text-align:center;font-family:system-ui,sans-serif;">
-The charts on this page need JavaScript. You can turn it on, or go to
-<a href="https://data.worldbank.org/country/india">data.worldbank.org/country/india</a> for the underlying data.
-</div>
+<p class="no-script">The charts on this page need JavaScript. You can turn it on, or read the figures at <a href="https://data.worldbank.org/country/india">data.worldbank.org</a>.</p>
 </noscript>
-
-<!-- ── ImpactMojo Standard Header ──────────────────────────── -->
-<header class="im-header" role="banner">
-    <nav class="nav-container" aria-label="Main navigation">
-        <a class="logo-link" href="https://www.impactmojo.in" target="_blank" rel="noopener">
-            <img class="logo-mark" src="impactmojo-logo.png" alt="ImpactMojo logo" width="38" height="38" style="display:block;object-fit:cover;background:transparent">
-            <div class="logo-text">ImpactMojo<small>Development Know-How</small></div>
-        </a>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="https://www.impactmojo.in" target="_blank" rel="noopener">Home</a></li>
-            <li class="has-dropdown">
-                <button class="nav-trigger" type="button" onclick="toggleDropdown(this)" aria-expanded="false">Showcase <iconify-icon icon="mdi:chevron-down" aria-hidden="true"></iconify-icon></button>
-                <ul class="dropdown-menu">
-                    <li><a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">All Live Projects</a></li>
-                    <li><a href="https://sdgtracker.impactmojo.in" target="_blank" rel="noopener">SDG Tracker</a></li>
-                    <li><a href="https://climatetrace.impactmojo.in" target="_blank" rel="noopener">Climate TRACE</a></li>
-                    <li><a href="https://industrygroups.impactmojo.in" target="_blank" rel="noopener">Industry Groups</a></li>
-                    <li><a href="https://howindialives.impactmojo.in" target="_blank" rel="noopener">How India Lives</a></li>
-                </ul>
-            </li>
-            <li class="has-dropdown">
-                <button class="nav-trigger" type="button" onclick="toggleDropdown(this)" aria-expanded="false">Specials
-                    <iconify-icon icon="mdi:chevron-down" aria-hidden="true"></iconify-icon>
-                </button>
-                <ul class="dropdown-menu">
-                    <li><a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">Live Projects</a></li>
-                    <li><a href="https://www.impactmojo.in/impactlex/" target="_blank" rel="noopener">ImpactLex</a></li>
-                    <li><a href="https://devdiscourses.impactmojo.in/" target="_blank" rel="noopener">DevDiscourses</a></li>
-                    <li><a href="https://www.impactmojo.in/dataverse.html" target="_blank" rel="noopener">Dataverse</a></li>
-                </ul>
-            </li>
-            <li class="has-dropdown">
-                <button class="nav-trigger" type="button" onclick="toggleDropdown(this)" aria-expanded="false">Services
-                    <iconify-icon icon="mdi:chevron-down" aria-hidden="true"></iconify-icon>
-                </button>
-                <ul class="dropdown-menu">
-                    <li><a href="https://www.impactmojo.in/coaching.html" target="_blank" rel="noopener">Coaching</a></li>
-                    <li><a href="https://www.impactmojo.in/workshops.html" target="_blank" rel="noopener">Workshops</a></li>
-                </ul>
-            </li>
-            <li class="has-dropdown">
-                <button class="nav-trigger" type="button" onclick="toggleDropdown(this)" aria-expanded="false">About
-                    <iconify-icon icon="mdi:chevron-down" aria-hidden="true"></iconify-icon>
-                </button>
-                <ul class="dropdown-menu">
-                    <li><a href="https://www.impactmojo.in/about.html" target="_blank" rel="noopener">About ImpactMojo</a></li>
-                    <li><a href="https://www.impactmojo.in/contact.html" target="_blank" rel="noopener">Contact</a></li>
-                </ul>
-            </li>
-            <li><a href="https://www.impactmojo.in/blog.html" target="_blank" rel="noopener">Blog</a></li>
-            <li><a href="https://www.impactmojo.in/podcast.html" target="_blank" rel="noopener">Podcast</a></li>
-        </ul>
-
-        <div class="nav-actions">
-            <button class="btn-icon theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
-                <iconify-icon class="icon-light" icon="mdi:weather-sunny" aria-hidden="true"></iconify-icon>
-                <iconify-icon class="icon-dark" icon="mdi:weather-night" aria-hidden="true"></iconify-icon>
-            </button>
-            <a class="btn-ghost" href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">
-                <iconify-icon icon="mdi:arrow-left" aria-hidden="true"></iconify-icon>
-                <span>Live Projects</span>
-            </a>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
-                <iconify-icon icon="mdi:menu" aria-hidden="true"></iconify-icon>
-            </button>
-        </div>
-    </nav>
-</header>
 
 <!-- ── Hero ─────────────────────────────────────────────────── -->
 <section class="hero" aria-labelledby="pageTitle">
     <h1 id="pageTitle">India <span>Development Indicators</span></h1>
     <p>India's economy, health, education, infrastructure and digital access in charts. The figures come from the World Bank, UNDP, Global Data Lab and the Union Budget.</p>
-    <div class="badge" id="rangeBadge"><iconify-icon icon="mdi:database-outline" aria-hidden="true"></iconify-icon> World Bank Open Data</div>
+    <div class="badge" id="rangeBadge">World Bank Open Data</div>
 </section>
 
 <main id="main" tabindex="-1">
 
 <!-- Controls -->
 <div class="controls" role="region" aria-label="Dashboard controls">
-    <label><iconify-icon icon="mdi:calendar-range" aria-hidden="true"></iconify-icon> From <select id="startYear" aria-label="Start year"></select></label>
+    <label>From <select id="startYear" aria-label="Start year"></select></label>
     <label>To <select id="endYear" aria-label="End year"></select></label>
     <div class="spacer"></div>
     <button class="btn-ghost" id="downloadAll" type="button" disabled>
-        <iconify-icon icon="mdi:download-outline" aria-hidden="true"></iconify-icon><span>Download all figures (CSV)</span>
+        <span>Download all figures (CSV)</span>
     </button>
     <button class="btn-ghost" id="copyLink" type="button">
-        <iconify-icon icon="mdi:link-variant" aria-hidden="true"></iconify-icon><span>Copy link</span>
+        <span>Copy link</span>
     </button>
     <button class="btn-ghost" id="printBtn" type="button">
-        <iconify-icon icon="mdi:printer-outline" aria-hidden="true"></iconify-icon><span>Print</span>
+        <span>Print</span>
     </button>
 </div>
 
@@ -573,29 +131,29 @@ The charts on this page need JavaScript. You can turn it on, or go to
 <p class="data-line" id="dataLine"></p>
 
 <!-- ── KPIs ─────────────────────────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:view-dashboard-outline" aria-hidden="true"></iconify-icon>Main figures</h2>
+<h2 class="section-title">Main figures</h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
 <!-- ── Economic Growth ──────────────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:chart-line" aria-hidden="true"></iconify-icon>Economic growth</h2>
+<h2 class="section-title">Economic growth</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:trending-up" aria-hidden="true"></iconify-icon> GDP growth rate (annual %)</h3>
+            <h3>GDP growth rate (annual %)</h3>
             <div class="chart-actions" data-chart="chartGdpGrowth" data-name="gdp-growth"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of India's annual GDP growth rate, in percent, over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:cash-multiple" aria-hidden="true"></iconify-icon> GDP per person (current US$)</h3>
+            <h3>GDP per person (current US$)</h3>
             <div class="chart-actions" data-chart="chartGdpPc" data-name="gdp-per-capita"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of India's GDP per capita in current US dollars over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:chart-donut" aria-hidden="true"></iconify-icon> GDP by sector</h3>
+            <h3>GDP by sector</h3>
             <div class="chart-actions" data-chart="chartSector" data-name="sector-share"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Doughnut chart of the shares of agriculture, industry, services and other items in India's GDP."></div>
@@ -603,18 +161,18 @@ The charts on this page need JavaScript. You can turn it on, or go to
 </div>
 
 <!-- ── Health & Education ─────────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:heart-pulse" aria-hidden="true"></iconify-icon>Health and education</h2>
+<h2 class="section-title">Health and education</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:human-male-female-child" aria-hidden="true"></iconify-icon> Life expectancy and infant mortality</h3>
+            <h3>Life expectancy and infant mortality</h3>
             <div class="chart-actions" data-chart="chartHealth" data-name="health"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of India's life expectancy and infant mortality rate over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:book-open-variant" aria-hidden="true"></iconify-icon> Adult literacy rate (%)</h3>
+            <h3>Adult literacy rate (%)</h3>
             <div class="chart-actions" data-chart="chartLiteracy" data-name="literacy"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of India's adult literacy rate, in percent, over the selected years."></div>
@@ -622,49 +180,49 @@ The charts on this page need JavaScript. You can turn it on, or go to
 </div>
 
 <!-- ── Infrastructure & Digital ─────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:wifi" aria-hidden="true"></iconify-icon>Infrastructure and digital access</h2>
+<h2 class="section-title">Infrastructure and digital access</h2>
 <div class="charts-grid">
-    <div class="chart-card">
+    <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:lightning-bolt" aria-hidden="true"></iconify-icon> Electricity and internet (% of people)</h3>
+            <h3>Electricity and internet (% of people)</h3>
             <div class="chart-actions" data-chart="chartAccess" data-name="access"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of the share of India's population with electricity access and with internet access over the selected years."></div>
     </div>
-    <div class="chart-card">
+    <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:office-building-outline" aria-hidden="true"></iconify-icon> Largest capital spending, Union Budget 2026-27 (₹ lakh crore)</h3>
+            <h3>Largest capital spending, Union Budget 2026-27 (₹ lakh crore)</h3>
             <div class="chart-actions" data-chart="chartInfra" data-name="infra-spending"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Bar chart of the nine largest capital expenditure entries in the Union Budget 2026-27, in lakh crore rupees."></div>
+        <div class="chart-wrap" data-alt="Treemap of capital expenditure in the Union Budget 2026-27, with the nine largest entries and everything else, in lakh crore rupees."></div>
     </div>
 </div>
 
 <!-- ── State HDI ────────────────────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:map-marker-outline" aria-hidden="true"></iconify-icon>Human development by state<small>Global Data Lab, 2023</small></h2>
+<h2 class="section-title">Human development by state<small>Global Data Lab, 2023</small></h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:medal-outline" aria-hidden="true"></iconify-icon> Subnational Human Development Index, states and union territories, 2023</h3>
+            <h3>Subnational Human Development Index, states and union territories, 2023</h3>
             <div class="chart-actions" data-chart="chartHdi" data-name="state-hdi"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap states" data-alt="Bar chart of the 2023 Human Development Index for Indian states and union territories, highest first."></div>
+        <div class="chart-wrap" data-alt="Tile map of the 2023 Human Development Index, with one square for each state and union territory. A darker square is a higher value."></div>
     </div>
 </div>
 
 <!-- ── Environment & Employment ────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:leaf" aria-hidden="true"></iconify-icon>Environment and employment</h2>
+<h2 class="section-title">Environment and employment</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:molecule-co2" aria-hidden="true"></iconify-icon> CO₂ emissions per person (tonnes)</h3>
+            <h3>CO₂ emissions per person (tonnes)</h3>
             <div class="chart-actions" data-chart="chartCo2" data-name="co2"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of India's carbon dioxide emissions per person, in tonnes, over the selected years."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:account-multiple-outline" aria-hidden="true"></iconify-icon> Unemployment rate (%), modelled ILO estimate</h3>
+            <h3>Unemployment rate (%), modelled ILO estimate</h3>
             <div class="chart-actions" data-chart="chartUnemp" data-name="unemployment"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
         <div class="chart-wrap" data-alt="Line chart of India's unemployment rate, in percent, over the selected years."></div>
@@ -672,11 +230,11 @@ The charts on this page need JavaScript. You can turn it on, or go to
 </div>
 
 <!-- ── Insights ─────────────────────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:lightbulb-outline" aria-hidden="true"></iconify-icon>What the figures show</h2>
+<h2 class="section-title">What the figures show</h2>
 <div class="insights" id="insightsGrid"></div>
 
 <!-- ── Policy Timeline ──────────────────────────────────────── -->
-<h2 class="section-title"><iconify-icon icon="mdi:timeline-outline" aria-hidden="true"></iconify-icon>Policy timeline<small id="timelineRange"></small></h2>
+<h2 class="section-title">Policy timeline<small id="timelineRange"></small></h2>
 <div class="timeline" id="timeline"></div>
 
 </div><!-- /dashboardContent -->
@@ -684,18 +242,17 @@ The charts on this page need JavaScript. You can turn it on, or go to
 
 <!-- ── Footer ───────────────────────────────────────────────── -->
 <footer class="im-footer">
-    <iconify-icon icon="mdi:airplane" aria-hidden="true"></iconify-icon>
+    
     <span>An ImpactMojo project</span>
-    <span class="sep">|</span>
     <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
-    <span class="sep">|</span>
     <span>Sources: <a href="https://data.worldbank.org/country/india" target="_blank" rel="noopener">World Bank Open Data</a> (CC BY 4.0), <a href="https://hdr.undp.org/data-center/specific-country-data" target="_blank" rel="noopener">UNDP</a>, <a href="https://globaldatalab.org/shdi/table/shdi/IND/" target="_blank" rel="noopener">Global Data Lab</a>, <a href="https://www.indiabudget.gov.in/doc/eb/stat3a.pdf" target="_blank" rel="noopener">Union Budget 2026-27, Statement 3</a></span>
-    <span class="sep">|</span>
     <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More live projects</a>
     <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20devindicators.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20devindicators.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site-chrome/data-forms.js"></script>
 
 <script>
 // ─── CONFIG ─────────────────────────────────────────────────────────────
@@ -764,6 +321,16 @@ const STATE_HDI = {
     }
 };
 
+// The square each one takes on the tile map in site-chrome/data-forms.js.
+const STATE_CODE = {
+    'Andaman and Nicobar Islands': 'AN', 'Andhra Pradesh': 'AP', 'Arunachal Pradesh': 'AR', 'Assam': 'AS', 'Bihar': 'BR',
+    'Chandigarh': 'CH', 'Chhattisgarh': 'CG', 'Dadra and Nagar Haveli': 'DN', 'Daman and Diu': 'DD', 'Delhi': 'DL', 'Goa': 'GA',
+    'Gujarat': 'GJ', 'Haryana': 'HR', 'Himachal Pradesh': 'HP', 'Jammu and Kashmir': 'JK', 'Jharkhand': 'JH', 'Karnataka': 'KA',
+    'Kerala': 'KL', 'Ladakh': 'LA', 'Lakshadweep': 'LD', 'Madhya Pradesh': 'MP', 'Maharashtra': 'MH', 'Manipur': 'MN', 'Meghalaya': 'ML',
+    'Mizoram': 'MZ', 'Nagaland': 'NL', 'Odisha': 'OD', 'Puducherry': 'PY', 'Punjab': 'PB', 'Rajasthan': 'RJ', 'Sikkim': 'SK',
+    'Tamil Nadu': 'TN', 'Telangana': 'TG', 'Tripura': 'TR', 'Uttar Pradesh': 'UP', 'Uttarakhand': 'UK', 'West Bengal': 'WB'
+};
+
 // UNDP, Human Development Report 2026, Table 1. Released 1 December 2026.
 const NATIONAL_HDI = { value: 0.700, year: 2025, rank: 127, of: 193, report: 'Human Development Report 2026' };
 
@@ -798,27 +365,21 @@ const fmt = {
 };
 
 // ─── STATE ──────────────────────────────────────────────────────────────
-const state = { startYear: DEFAULT_START, endYear: DEFAULT_END, theme: null, themeChosen: false, data: null };
+const state = { startYear: DEFAULT_START, endYear: DEFAULT_END, data: null };
 
 // ─── URL state ──────────────────────────────────────────────────────────
 function readStateFromURL() {
     const p = new URLSearchParams(window.location.search);
-    const s = parseInt(p.get('start'), 10), e = parseInt(p.get('end'), 10), t = p.get('theme');
+    const s = parseInt(p.get('start'), 10), e = parseInt(p.get('end'), 10);
     if (Number.isFinite(s) && s >= MIN_YEAR && s <= MAX_YEAR) state.startYear = s;
     if (Number.isFinite(e) && e >= MIN_YEAR && e <= MAX_YEAR) state.endYear = e;
     if (state.endYear < state.startYear) state.endYear = state.startYear;
-    let stored = null;
-    try { stored = localStorage.getItem('idi.theme'); } catch (_) {}
-    const chosen = [t, stored].find(v => v === 'dark' || v === 'light');
-    state.themeChosen = !!chosen;
-    state.theme = chosen || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 }
 
 function writeStateToURL() {
     const p = new URLSearchParams();
     p.set('start', state.startYear);
     p.set('end', state.endYear);
-    if (state.themeChosen) p.set('theme', state.theme);
     window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash);
 }
 
@@ -883,6 +444,7 @@ async function loadAll(s, e) {
 // Everything a chart shows is kept in chartData, so the table, the CSV and the
 // text alternative still work when the chart library does not load.
 const chartRegistry = {};
+if (typeof Chart !== 'undefined') Chart.defaults.font.family = "Inter, system-ui, sans-serif";
 const chartData = {};
 const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -945,8 +507,8 @@ function describe(alt, d) {
         const pts = d.labels.map((l, i) => [l, s.data[i]]).filter(p => has(p[1]));
         if (!pts.length) return '';
         const a = pts[0], b = pts[pts.length - 1];
-        if (d.kind === 'bar') return s.label + ': ' + pts.length + ' bars, from ' + a[0] + ' at ' + d.fmt(a[1]) + ' to ' + b[0] + ' at ' + d.fmt(b[1]) + '.';
-        if (d.kind === 'doughnut') return pts.map(p => p[0] + ' ' + d.fmt(p[1])).join(', ') + '.';
+        if (d.kind === 'ranked') return s.label + ': ' + pts.length + ' figures, from ' + a[0] + ' at ' + d.fmt(a[1]) + ' to ' + b[0] + ' at ' + d.fmt(b[1]) + '.';
+        if (d.kind === 'parts') return pts.map(p => p[0] + ' ' + d.fmt(p[1])).join(', ') + '.';
         return s.label + ': ' + d.fmt(a[1]) + ' in ' + a[0] + (pts.length > 1 ? ', ' + d.fmt(b[1]) + ' in ' + b[0] : '') + '.';
     }).filter(Boolean);
     return alt + ' ' + parts.join(' ') + ' The full figures are in the table below the chart.';
@@ -969,21 +531,27 @@ function renderTable(id, d) {
         d.datasets.map(s => '<th scope="col">' + esc(s.label) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 
-function drawChart(id, d, config) {
+// draw is a Chart.js configuration, or a function that draws one of the forms in
+// site-chrome/data-forms.js on the canvas it is given.
+function drawChart(id, d, draw) {
     const card = cardOf(id);
     if (!card) return;
     if (!d.labels.length || !d.datasets.some(s => s.data.some(has))) return showEmpty(id);
     destroyChart(id);
     chartData[id] = d;
     const wrap = card.querySelector('.chart-wrap');
-    if (typeof Chart === 'undefined') {
-        wrap.innerHTML = '<div class="chart-empty">The chart library did not load. The figures are in the table below.</div>';
+    const own = typeof draw === 'function';
+    if (typeof (own ? window.IMForms : window.Chart) === 'undefined') {
+        wrap.innerHTML = '<div class="chart-empty">The chart did not load. The figures are in the table below.</div>';
     } else {
         wrap.innerHTML = '<canvas id="' + id + '" role="img"></canvas>';
         const c = document.getElementById(id);
         c.setAttribute('aria-label', describe(wrap.getAttribute('data-alt') || '', d));
-        config.options.animation = REDUCED_MOTION ? false : undefined;
-        chartRegistry[id] = new Chart(c.getContext('2d'), config);
+        if (own) chartRegistry[id] = draw(c);
+        else {
+            draw.options.animation = REDUCED_MOTION ? false : undefined;
+            chartRegistry[id] = new Chart(c.getContext('2d'), draw);
+        }
     }
     renderTable(id, d);
     setActionsEnabled(id, true);
@@ -1011,27 +579,16 @@ function makeLine(id, series, labels, fmtFn, axisName) {
     });
 }
 
-function makeBar(id, labels, values, color, fmtFn, opts) {
-    opts = opts || {};
-    const datasets = [{ label: opts.label || 'Value', data: values, backgroundColor: color, borderRadius: 4, maxBarThickness: opts.maxBarThickness || 26 }];
-    const key = opts.horizontal ? 'x' : 'y';
-    const max = window.innerWidth < 600 ? 19 : 36;
-    drawChart(id, { kind: 'bar', axis: opts.axis || 'Item', labels, datasets, fmt: fmtFn }, {
-        type: 'bar',
-        data: { labels: labels.map(l => l.length > max ? l.slice(0, max - 2).trimEnd() + '…' : l), datasets },
-        options: {
-            indexAxis: opts.horizontal ? 'y' : 'x',
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => labels[c[0].dataIndex], label: c => fmtFn(c.parsed[key]) } } },
-            scales: baseScales({ yZero: !opts.horizontal, xZero: !!opts.horizontal, allRows: opts.horizontal, maxTicks: 6,
-                xCallback: opts.horizontal ? (v => (opts.tick || fmtFn)(v)) : undefined, yCallback: opts.horizontal ? undefined : (v => (opts.tick || fmtFn)(v)) })
-        }
-    });
+function makeForm(id, d, form, opts) {
+    // A value marked on the scale goes in the table and the CSV with the rest.
+    const rows = opts.items.concat(opts.mark || []);
+    drawChart(id, { kind: d.kind || 'ranked', axis: d.axis, labels: rows.map(i => i.label), datasets: [{ label: d.label, data: rows.map(i => i.value) }], fmt: d.fmt },
+        canvas => IMForms[form](canvas, Object.assign({ fmt: d.fmt }, opts)));
 }
 
 function makeDoughnut(id, labels, values, colors, fmtFn, axisName) {
     const axis = readVar('--text-dim');
-    drawChart(id, { kind: 'doughnut', axis: axisName || 'Item', labels, datasets: [{ label: 'Value', data: values }], fmt: fmtFn }, {
+    drawChart(id, { kind: 'parts', axis: axisName || 'Item', labels, datasets: [{ label: 'Value', data: values }], fmt: fmtFn }, {
         type: 'doughnut',
         data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: readVar('--surface'), borderWidth: 2 }] },
         options: {
@@ -1092,29 +649,6 @@ function showToast(msg) {
 }
 function formatDate(d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }); }
 
-function toggleDropdown(btn) {
-    const li = btn.closest('.has-dropdown');
-    if (!li) return;
-    const open = !li.classList.contains('open');
-    closeDropdowns();
-    li.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-function closeDropdowns() {
-    document.querySelectorAll('.has-dropdown.open').forEach(li => {
-        li.classList.remove('open');
-        li.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
-    });
-}
-document.addEventListener('click', e => { if (!e.target.closest('.has-dropdown')) closeDropdowns(); });
-document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    const open = document.querySelector('.has-dropdown.open .nav-trigger');
-    closeDropdowns();
-    if (open) return open.focus();
-    const nav = document.getElementById('navLinks'), btn = document.getElementById('mobileMenuToggle');
-    if (nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
-});
 
 function wireCards(nameFor) {
     document.querySelectorAll('.chart-actions').forEach(grp => {
@@ -1125,10 +659,6 @@ function wireCards(nameFor) {
         png.setAttribute('aria-label', 'PNG: ' + title);
         csv.addEventListener('click', () => { const t = chartCSV(id); if (t) saveText(t, nameFor(name) + '.csv'); });
         png.addEventListener('click', () => downloadPNG(id, nameFor(name) + '.png'));
-    });
-    document.getElementById('mobileMenuToggle').addEventListener('click', e => {
-        const open = document.getElementById('navLinks').classList.toggle('open');
-        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 }
 
@@ -1160,24 +690,23 @@ function appendNote(id, text) {
 
 // ─── KPI rendering ──────────────────────────────────────────────────────
 function renderKPIs(data) {
-    const card = (key, icon, label, show, color) => {
+    const card = (key, label, show) => {
         const b = last(data[key]);
-        return { icon, label, value: b ? show(b.value) : (data.failed.has(key) ? 'Not received' : 'No figure'), note: b ? 'in ' + b.year : 'for the years chosen', color };
+        return { label, value: b ? show(b.value) : (data.failed.has(key) ? 'Not received' : 'No figure'), note: b ? 'in ' + b.year : 'for the years chosen' };
     };
-    const gdp = card('gdpPc', 'mdi:cash-multiple', 'GDP per person, current US$', fmt.dollar, 'accent');
+    const gdp = card('gdpPc', 'GDP per person, current US$', fmt.dollar);
     const a = data.gdpPc[0], b = last(data.gdpPc);
     if (a && b && a !== b) gdp.note = 'in ' + b.year + ', ' + (b.value >= a.value ? 'up ' : 'down ') + Math.abs((b.value / a.value - 1) * 100).toFixed(0) + '% from ' + a.year;
     const cards = [
         gdp,
-        card('gdpGrowth', 'mdi:trending-up', 'GDP growth', fmt.percent, 'accent-green'),
-        card('population', 'mdi:account-group', 'Population', fmt.people, 'accent-2'),
-        { icon: 'mdi:heart-outline', label: 'Human Development Index', value: fmt.hdi(NATIONAL_HDI.value), note: 'in ' + NATIONAL_HDI.year + ', rank ' + NATIONAL_HDI.rank + ' of ' + NATIONAL_HDI.of + ' (UNDP, 2026 report)', color: 'accent-amber' },
-        card('literacy', 'mdi:book-open-page-variant', 'Adult literacy', fmt.percent, 'accent-pink'),
-        card('life', 'mdi:clock-outline', 'Life expectancy', v => v.toFixed(1) + ' years', 'accent-cyan')
+        card('gdpGrowth', 'GDP growth', fmt.percent),
+        card('population', 'Population', fmt.people),
+        { label: 'Human Development Index', value: fmt.hdi(NATIONAL_HDI.value), note: 'in ' + NATIONAL_HDI.year + ', rank ' + NATIONAL_HDI.rank + ' of ' + NATIONAL_HDI.of + ' (UNDP, 2026 report)' },
+        card('literacy', 'Adult literacy', fmt.percent),
+        card('life', 'Life expectancy', v => v.toFixed(1) + ' years')
     ];
     document.getElementById('kpiGrid').innerHTML = cards.map(c => `
-        <div class="kpi-card" style="--kpi-color:var(--${c.color});--kpi-bg:color-mix(in srgb, var(--${c.color}) 14%, transparent)">
-            <div class="kpi-icon"><iconify-icon icon="${c.icon}" aria-hidden="true"></iconify-icon></div>
+        <div class="kpi-card">
             <div class="kpi-label">${esc(c.label)}</div>
             <div class="kpi-value">${esc(c.value)}</div>
             <div class="kpi-trend">${esc(c.note)}</div>
@@ -1281,18 +810,21 @@ function renderAll(data) {
     }
 
     const shown = BUDGET.heads.reduce((t, h) => t + h[1], 0);
-    makeBar('chartInfra', BUDGET.heads.map(h => h[0]), BUDGET.heads.map(h => h[1] / 1e5), readVar('--accent-2'), fmt.lakhCrore,
-        { label: 'Capital expenditure (₹ lakh crore)', axis: 'Budget demand', horizontal: true, tick: v => v.toFixed(1) });
+    makeForm('chartInfra', { label: 'Capital expenditure (₹ lakh crore)', axis: 'Budget demand', fmt: fmt.lakhCrore }, 'treemap', {
+        color: readVar('--accent-2'),
+        items: BUDGET.heads.map(h => ({ label: h[0], value: h[1] / 1e5 })).concat({ label: 'All other demands', value: (BUDGET.totalCrore - shown) / 1e5, rest: true })
+    });
     setNote('chartInfra', 'Budget Estimates for ' + BUDGET.year + '. One lakh crore is one trillion. The nine largest entries make up ' + (shown / BUDGET.totalCrore * 100).toFixed(0) + '% of the total of ' + fmt.lakhCrore(BUDGET.totalCrore / 1e5) + '.');
 
-    const hdi = Object.entries(STATE_HDI.values).concat([['India', STATE_HDI.india]]).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
-    makeBar('chartHdi', hdi.map(h => h[0]), hdi.map(h => h[1]), hdi.map(h => readVar(h[0] === 'India' ? '--accent-amber' : '--accent')), fmt.hdi,
-        { label: 'HDI, ' + STATE_HDI.year, axis: 'State or union territory', horizontal: true, maxBarThickness: 16, tick: v => v.toFixed(1) });
-    setNote('chartHdi', 'Values are for ' + STATE_HDI.year + ' and the bar for India is shaded differently. Global Data Lab lists Dadra and Nagar Haveli and Daman and Diu separately and has no entry for Ladakh. UNDP has since revised India\'s own series, so these values should not be set beside the ' + NATIONAL_HDI.year + ' national figure above.');
+    const hdi = Object.entries(STATE_HDI.values).map(([label, value]) => ({ code: STATE_CODE[label], label, value })).sort((x, y) => y.value - x.value || x.label.localeCompare(y.label));
+    makeForm('chartHdi', { label: 'HDI, ' + STATE_HDI.year, axis: 'State or union territory', fmt: fmt.hdi }, 'tiles', {
+        color: readVar('--accent'), mark: { label: 'India', value: STATE_HDI.india }, items: [{ code: STATE_CODE.Ladakh, label: 'Ladakh', value: null }].concat(hdi)
+    });
+    setNote('chartHdi', 'Values are for ' + STATE_HDI.year + '. Each state or union territory is one square, placed roughly where it lies, and the table gives the full names. India as a whole is ' + fmt.hdi(STATE_HDI.india) + '. Global Data Lab lists Dadra and Nagar Haveli and Daman and Diu separately and has no entry for Ladakh. UNDP has since revised India\'s own series, so these values should not be set beside the ' + NATIONAL_HDI.year + ' national figure above.');
 
     renderInsights(data);
     renderDataLine(data);
-    document.getElementById('rangeBadge').innerHTML = '<iconify-icon icon="mdi:database-outline" aria-hidden="true"></iconify-icon> World Bank Open Data, ' + state.startYear + ' to ' + state.endYear;
+    document.getElementById('rangeBadge').innerHTML = 'World Bank Open Data, ' + state.startYear + ' to ' + state.endYear;
 }
 
 function renderDataLine(data) {
@@ -1317,16 +849,9 @@ function allCSV() {
 }
 
 // ─── UI helpers ─────────────────────────────────────────────────────────
-function applyTheme(theme, chosen) {
-    state.theme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
-    if (chosen) {
-        state.themeChosen = true;
-        try { localStorage.setItem('idi.theme', theme); } catch (_) {}
-    }
-    if (state.data) renderAll(state.data);
-    writeStateToURL();
-}
+// The bar at the top of the page sets the theme and announces it here. The
+// charts are drawn on canvas, so they have to be drawn again in the new colours.
+document.addEventListener('im:theme', () => { if (state.data) renderAll(state.data); });
 
 function populateYearSelect(id, selected) {
     const sel = document.getElementById(id);
@@ -1367,7 +892,6 @@ async function loadAndRender() {
 }
 
 function wireEvents() {
-    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark', true));
     document.getElementById('startYear').addEventListener('change', e => {
         state.startYear = parseInt(e.target.value, 10);
         if (state.endYear < state.startYear) { state.endYear = state.startYear; populateYearSelect('endYear', state.endYear); }
@@ -1387,19 +911,12 @@ function wireEvents() {
         catch (_) { showToast(window.location.href); }
     });
     wireCards(fileName);
-    // Follow the device until the reader picks a theme.
-    if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-            if (!state.themeChosen) applyTheme(e.matches ? 'light' : 'dark', false);
-        });
-    }
 }
 
 // ─── Init ───────────────────────────────────────────────────────────────
 function init() {
     document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     readStateFromURL();
-    document.documentElement.setAttribute('data-theme', state.theme);
     populateYearSelect('startYear', state.startYear);
     populateYearSelect('endYear', state.endYear);
     renderTimeline();
