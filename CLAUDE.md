@@ -61,6 +61,8 @@ Edit the originals in the ImpactMojo repository, run
   request (25 December 2026: no endless bar charts). They are drawn on canvas,
   redraw on `im:theme`, and each keeps its data table, CSV and PNG. Do not bring
   the bar lists back.
+- The site icon is ImpactMojo's and comes from the same script. `_site_icon` in
+  `scripts/check.py` fails if a page stops naming it.
 - `_shared_bar` in `scripts/check.py` fails if the slot, a file or the theme key
   goes missing. It was fault-injected.
 

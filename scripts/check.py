@@ -139,6 +139,18 @@ def _shared_bar():
 check("the shared bar is wired", _shared_bar)
 
 
+def _site_icon():
+    """Every subdomain site shows the ImpactMojo mark, served from this site."""
+    for page in sorted(ROOT.glob("*.html")):
+        icons = re.findall(r'<link rel="(icon|apple-touch-icon)"[^>]*href="([^"]+)"', page.read_text(encoding="utf-8"))
+        assert icons == [("icon", "site-chrome/favicon.png"), ("apple-touch-icon", "site-chrome/logo.png")], (
+            f"{page.name}: icons are {icons}")
+    for ref in ("favicon.png", "logo.png"):
+        assert (ROOT / "site-chrome" / ref).is_file(), f"site-chrome/{ref} is not here"
+    return "the ImpactMojo mark"
+check("the site icon is the shared one", _site_icon)
+
+
 def _analytics_consent():
     """Google Analytics loads only after the reader accepts. A tag put back in a
     page would load it for everybody, and nothing on the page would show it."""
