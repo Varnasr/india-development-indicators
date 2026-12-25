@@ -92,7 +92,8 @@
     ['/research-to-action/', 'Research to Action', '/research-to-action/']
   ];
   var EXPLORERS = ['aishe', 'aqi', 'aser', 'castes', 'cities', 'crime', 'csr', 'eci', 'energy', 'fiscal', 'hpi',
-    'ihds', 'justice', 'mgnrega', 'migration', 'nas', 'nfhs-state', 'nfhs', 'nhts', 'plfs', 'scheme-tracker', 'udise'];
+    'ihds', 'justice', 'mgnrega', 'migration', 'nas', 'nfhs-state', 'nfhs', 'nhts', 'plfs', 'scheme-tracker', 'udise',
+    'neet', 'datacentres', 'districts', 'ipt'];
   function section() {
     if (GUEST) return null; // its paths are not this site's
     for (var i = 0; i < SECTIONS.length; i++) {
@@ -139,9 +140,9 @@
       ['/law-guides/', 'Law guides', 'Indian laws for the social sector'],
       ['/libraries.html', 'Libraries', 'Every collection in one place']]],
     ['Data', [
-      ['/explorers.html', 'Data Room', 'Explorers built on official data'],
+      ['/explorers.html', 'Data Room', 'Charts you can explore and quote'],
       ['/by-the-numbers/', 'By the numbers', 'One figure at a time, with the working'],
-      ['/dataverse.html', 'Dataverse', 'Data sources, listed and described'],
+      ['/dataverse.html', 'Dataverse', 'Datasets, papers and tools from around the world'],
       ['/field-radio.html', 'Field Radio', 'Short audio notes on development practice'],
       ['/field-talkies.html', 'Field Talkies', 'Video explainers on the hard parts of practice'],
       ['/live-projects.html', 'Related projects', 'Our data sites and reading libraries']]],
@@ -154,7 +155,7 @@
     ['Membership', [
       ['/premium.html', 'Plans', 'What Membership adds'],
       ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'],
-      ['/catalog.html', 'Catalogue', 'Everything on the site, filterable'],
+      ['/brochure', 'Brochure (PDF)', 'One sheet to print, fold and share'],
       ['/updates#whats-new', 'What&rsquo;s new', 'Recent additions and changes']]]
   ];
   var NAV = [
@@ -173,9 +174,9 @@
       ['/BookSummaries/', 'Reading Companions'], ['/DeepDives/', 'Deep Dives'], ['/handouts.html', 'Handouts'],
       ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review'], ['/dojos.html', 'Dojos &amp; Practice']]],
     ['ImpactMojo', [
-      ['/about.html', 'About'], ['/walkthrough.html', 'Site walkthrough'], ['/premium.html', 'Membership'], ['/catalog.html', 'Full catalogue'],
+      ['/about.html', 'About'], ['/walkthrough.html', 'Site walkthrough'], ['/premium.html', 'Membership'], ['/brochure', 'Brochure (PDF)'],
       ['/updates#whats-new', 'What&rsquo;s new'], ['/impact-dashboard.html', 'Impact'], ['/testimonials.html', 'Testimonials'],
-      ['/updates#roadmap', 'Roadmap'], ['/transparency.html', 'Transparency'], ['/known-issues.html', 'Known issues']]],
+      ['/roadmap.html', 'Roadmap'], ['/transparency.html', 'Transparency'], ['/known-issues.html', 'Known issues']]],
     ['Get involved', [
       ['/community/', 'Community'], ['/partnerships.html', 'Partnerships'],
       ['/contribute.html', 'Contribute'], ['/support.html', 'Support us'],
@@ -218,7 +219,7 @@
       ['/blog.html', 'Blog'], ['/blog/impactmojo-2026-year-in-review.html', '2026 Year in Review', 'What ImpactMojo built this year'], ['/dojos.html', 'Dojos &amp; Practice', '90-minute skill sessions, in person and online']]],
     ['ImpactMojo', [
       ['About us', [['/about.html', 'About', 'Who we are and why ImpactMojo exists'], ['/walkthrough.html', 'Site walkthrough', 'A slide tour of the whole site'], ['/impact-dashboard.html', 'Impact', 'What learners have done with what they learned'], ['/testimonials.html', 'Testimonials', 'What learners say about ImpactMojo'], ['/transparency.html', 'Transparency', 'Our numbers, methods and revenue'], ['/known-issues.html', 'Known issues', 'Every bug we know about, open and fixed']]],
-      ['Membership and updates', [['/premium.html', 'Membership', 'What Membership adds'], ['/catalog.html', 'Full catalogue'], ['/updates#whats-new', 'What&rsquo;s new'], ['/updates#roadmap', 'Roadmap', 'What we are building next']]],
+      ['Membership and updates', [['/premium.html', 'Membership', 'What Membership adds'], ['/brochure', 'Brochure (PDF)', 'One sheet to print, fold and share'], ['/updates#whats-new', 'What&rsquo;s new'], ['/roadmap.html', 'Roadmap', 'What we are building next']]],
       ['Get involved', [['/community/', 'Community', 'Practitioners on WhatsApp and Discord'], ['/partnerships.html', 'Partnerships', 'Who we work with, and how to partner'], ['/contribute.html', 'Contribute', 'Propose a free course of your own'], ['/support.html', 'Support us', 'Pay what you can to keep the site free'], ['https://github.com/ImpactMojo/ImpactMojo', 'GitHub', 'The open-source code behind the site']]]]],
     ['Help &amp; legal', [
       ['Help', [['/contact.html', 'Contact', 'Questions about courses, workshops or partnerships'], ['/faq.html', 'FAQ', 'Answers on courses, certificates and accounts'], ['/verify-certificate.html', 'Verify a certificate', 'Check that a certificate number is real'], ['/accessibility.html', 'Accessibility', 'Our standard, and how to report a barrier'], ['/sitemap.html', 'Sitemap', 'Every page, in one filterable map']]],
@@ -232,8 +233,10 @@
       ['https://devindicators.impactmojo.in/', 'Development Indicators', 'World Bank series for India'],
       ['https://climatetrace.impactmojo.in/', 'Climate Emissions', 'Greenhouse gases by sector and plant'],
       ['https://sdgtracker.impactmojo.in/', 'SDG Progress', 'India on the seventeen goals'],
-      ['https://industrygroups.impactmojo.in/', 'Adani and Ambani', 'Projects of two business houses'],
-      ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access']
+      ['https://industrygroups.impactmojo.in/', 'Industrial Conglomerates', 'Projects of the Adani and Reliance groups'],
+      ['https://devdiscourses.impactmojo.in/', 'Development Discourses', 'Research papers and books, sorted by access'],
+      ['https://casestudies.impactmojo.in/', 'Dev Case Studies', 'What was tried, and what happened'],
+      ['https://devdata.impactmojo.in/', 'DevData Practice', 'Practice datasets with an answer key']
     ];
     var inSeason = function (l) { return !/year-in-review/.test(l[0]); };
     [MENU, SHEET].forEach(function (m) { m.forEach(function (g) { g[1] = g[1].filter(inSeason); }); });
