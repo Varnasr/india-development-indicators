@@ -89,6 +89,19 @@
 <a class="skip-link" href="#main">Skip to the content</a>
 
 <div class="im-bar-slot" data-im-bar data-theme-key="idi.theme"><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
+<div class="sr-row"><div class="sr-in">
+  <a class="sr-brand" href="index.html"><span class="sr-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg></span><span><span class="sr-name">Development Indicators</span><span class="sr-sub">An ImpactMojo tracker</span></span></a>
+  <nav class="sr-nav" aria-label="Development Indicators">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="#figures">Main figures</a>
+    <a href="#growth">Growth</a>
+    <a href="#health">Health and education</a>
+    <a href="#infrastructure">Infrastructure</a>
+    <a href="#hdi">States</a>
+    <a href="#environment">Environment and jobs</a>
+    <a href="#policy-timeline">Timeline</a>
+  </nav>
+</div></div>
 
 <noscript>
 <p class="no-script">The charts on this page need JavaScript. You can turn it on, or read the figures at <a href="https://data.worldbank.org/country/india">data.worldbank.org</a>.</p>
@@ -133,11 +146,11 @@
 <p class="data-line" id="dataLine"></p>
 
 <!-- ── KPIs ─────────────────────────────────────────────────── -->
-<h2 class="section-title">Main figures</h2>
+<h2 class="section-title" id="figures">Main figures</h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
 <!-- ── Economic Growth ──────────────────────────────────────── -->
-<h2 class="section-title">Economic growth</h2>
+<h2 class="section-title" id="growth">Economic growth</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
@@ -163,7 +176,7 @@
 </div>
 
 <!-- ── Health & Education ─────────────────────────────────── -->
-<h2 class="section-title">Health and education</h2>
+<h2 class="section-title" id="health">Health and education</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
@@ -182,7 +195,7 @@
 </div>
 
 <!-- ── Infrastructure & Digital ─────────────────────────────── -->
-<h2 class="section-title">Infrastructure and digital access</h2>
+<h2 class="section-title" id="infrastructure">Infrastructure and digital access</h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
@@ -201,7 +214,7 @@
 </div>
 
 <!-- ── State HDI ────────────────────────────────────────────── -->
-<h2 class="section-title">Human development by state<small>Global Data Lab, 2023</small></h2>
+<h2 class="section-title" id="hdi">Human development by state<small>Global Data Lab, 2023</small></h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
@@ -213,7 +226,7 @@
 </div>
 
 <!-- ── Environment & Employment ────────────────────────────── -->
-<h2 class="section-title">Environment and employment</h2>
+<h2 class="section-title" id="environment">Environment and employment</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
@@ -236,20 +249,39 @@
 <div class="insights" id="insightsGrid"></div>
 
 <!-- ── Policy Timeline ──────────────────────────────────────── -->
-<h2 class="section-title">Policy timeline<small id="timelineRange"></small></h2>
+<h2 class="section-title" id="policy-timeline">Policy timeline<small id="timelineRange"></small></h2>
 <div class="timeline" id="timeline"></div>
 
 </div><!-- /dashboardContent -->
 </main>
 
 <!-- ── Footer ───────────────────────────────────────────────── -->
-<footer class="im-footer">
-    
-    <span>An ImpactMojo project</span>
-    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
+<footer class="sr-foot">
+  <div class="sr-cols">
+    <div><span class="sr-name">Development Indicators</span><p>India's economy, health, education, infrastructure and digital access in charts.</p></div>
+    <nav aria-label="This site"><h2>This site</h2><div class="sr-links">
+      <a href="#figures">Main figures</a>
+      <a href="#growth">Growth</a>
+      <a href="#health">Health and education</a>
+      <a href="#infrastructure">Infrastructure</a>
+      <a href="#hdi">States</a>
+      <a href="#environment">Environment and jobs</a>
+      <a href="#policy-timeline">Timeline</a>
+    </div></nav>
+    <nav aria-label="Other ImpactMojo sites"><h2>Other ImpactMojo sites</h2><div class="sr-links is-wide" data-im-family><a href="https://www.impactmojo.in/live-projects.html">All sites</a></div></nav>
+    <nav aria-label="ImpactMojo"><h2>ImpactMojo</h2><div class="sr-links">
+      <a href="https://www.impactmojo.in/">Home</a>
+      <a href="https://www.impactmojo.in/dataverse.html">Dataverse</a>
+      <a href="https://www.impactmojo.in/live-projects.html">All sites</a>
+      <a href="https://www.impactmojo.in/privacy-policy.html">Privacy policy</a>
+      <a href="https://www.impactmojo.in/terms-of-service.html">Terms of service</a>
+    </div></nav>
+  </div>
+  <p class="sr-note">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20devindicators.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20devindicators.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <div class="sr-base">
+    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in">ImpactMojo</a></span>
     <span>Sources: <a href="https://data.worldbank.org/country/india" target="_blank" rel="noopener">World Bank Open Data</a> (CC BY 4.0), <a href="https://hdr.undp.org/data-center/specific-country-data" target="_blank" rel="noopener">UNDP</a>, <a href="https://globaldatalab.org/shdi/table/shdi/IND/" target="_blank" rel="noopener">Global Data Lab</a>, <a href="https://www.indiabudget.gov.in/doc/eb/stat3a.pdf" target="_blank" rel="noopener">Union Budget 2026-27, Statement 3</a></span>
-    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More live projects</a>
-    <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20devindicators.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20devindicators.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
