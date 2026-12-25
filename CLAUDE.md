@@ -35,15 +35,37 @@ The header is now the meta policy verbatim, plus `object-src`, `worker-src` and
 `media-src`, which a meta tag has no reason to carry. `scripts/check.py` fails
 if the two drift apart again.
 
+## The top bar and the look come from ImpactMojo
+
+Since 25 December 2026 the page opens with the ImpactMojo top bar. It fills
+`<div class="im-bar-slot" data-im-bar data-theme-key="idi.theme">`; without
+JavaScript the slot shows one link to impactmojo.in. `site-chrome/` is a copy.
+Edit the originals in the ImpactMojo repository, run
+`python3 scripts/sync-guest-chrome.py` there, and commit the result here.
+
+- The bar owns the theme and the reading font. It keeps `light`, `dark` or
+  `system` under `idi.theme`, sets `data-theme` on `<html>` and sends `im:theme`.
+  A script in `<head>` that sets the theme before first paint must treat
+  `system` as no choice.
+- Log in always looks signed out here, because the session belongs to
+  www.impactmojo.in.
+- `data-site.css` is the page's design, shared by Climate Emissions, Development
+  Indicators and SDG Progress: Source Serif 4 and Inter, a ruled page, light and
+  dark tokens. Put a rule in `index.html` only when it belongs to this page.
+- `data-forms.js` draws the forms that replaced long bar charts, at the owner's
+  request (25 December 2026: no endless bar charts). They are drawn on canvas,
+  redraw on `im:theme`, and each keeps its data table, CSV and PNG. Do not bring
+  the bar lists back.
+- `_shared_bar` in `scripts/check.py` fails if the slot, a file or the theme key
+  goes missing. It was fault-injected.
+
 ## Libraries
 
-Chart.js and iconify-icon come from jsDelivr at an exact version with an
+Chart.js comes from jsDelivr at an exact version with an
 `integrity` hash. To move a version, take the hash from the file itself
 (`openssl dgst -sha384 -binary FILE | openssl base64 -A`, on the copy in the npm
 package) and change the address and the hash together. A wrong hash stops the
-script, and the charts give way to their tables. The Iconify hosts belong in
-`connect-src` only, because the page fetches icon data from them and loads no
-script from them.
+script, and the charts give way to their tables.
 
 Give Chart.js a tick `callback` only when there is one. `callback: undefined`
 replaces the default, and a category axis then prints 0, 1, 2 in place of its
@@ -53,17 +75,12 @@ names. No error is raised; it was found in a screenshot.
 
 - **A CSP that is too tight fails silently.** The script does not load, the
   chart does not draw, and only the browser console says why. If you add a CDN,
-  add it to **both** policies, and remember that `<iconify-icon>` fetches its
-  icon data at runtime from `api.iconify.design`, with `api.simplesvg.com` and
-  `api.unisvg.com` as fallbacks, so those belong in `connect-src` rather than
-  `script-src`.
+  add it to **both** policies.
 - **Inline event handlers work here only because `script-src` carries
   `'unsafe-inline'`.** Tighten that to a nonce or a hash and every one of them
   stops firing with nothing on the page to show it. A check pairs the two.
-- **Google Fonts spans two directives.** The stylesheet comes from
-  `fonts.googleapis.com` under `style-src`, the font files from
-  `fonts.gstatic.com` under `font-src`. Putting both in one is a common way to
-  end up with a page in a fallback typeface.
+- **Fonts and icons are served from this site** since 25 December 2026, so
+  `font-src` is `'self'` and Google Fonts and Iconify are out of both policies.
 
 ## Data
 

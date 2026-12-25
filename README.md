@@ -14,8 +14,9 @@ their publishers have no open API, and each names its source and year on the pag
 ## Stack
 
 - HTML, CSS and JavaScript in one file, with no build step
-- Chart.js 4.6.3 and iconify-icon 3.0.5 from jsDelivr, pinned and hashed
-- Amaranth, Inter and JetBrains Mono from Google Fonts
+- Chart.js 4.6.3 from jsDelivr, pinned and hashed
+- The ImpactMojo top bar, design and fonts in `site-chrome/`, copied from the
+  ImpactMojo repository
 
 ## Features
 
